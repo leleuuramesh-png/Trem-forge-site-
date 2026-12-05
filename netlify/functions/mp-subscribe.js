@@ -149,12 +149,12 @@ exports.handler = async (event) => {
     mpResponse = await resp.json();
     if (!resp.ok) {
       console.error('Erro Mercado Pago (preapproval):', mpResponse);
-      return json(502, { error: 'DEBUG: ' + JSON.stringify(mpResponse) });
+      return json(502, { error: 'Não foi possível iniciar a assinatura. Tente novamente.' });
     }
     console.log('mp-subscribe: preapproval criada com sucesso — id =', mpResponse.id, '| status =', mpResponse.status);
   } catch (err) {
     console.error('Falha ao chamar Mercado Pago:', err);
-    return json(502, { error: 'DEBUG (catch): ' + (err && err.message ? err.message : String(err)) });
+    return json(502, { error: 'Erro de conexão com o Mercado Pago. Tente novamente.' });
   }
 
   const preapprovalId = mpResponse.id;
