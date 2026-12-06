@@ -25,7 +25,7 @@
  *   2. Adicionar o código (e o rótulo/bandeira) no array SUPPORTED_LANGS abaixo
  */
 (function (global) {
-  var SUPPORTED_LANGS = ['pt-BR', 'en', 'es', 'fr', 'de', 'it', 'zh', 'ja'];
+  var SUPPORTED_LANGS = ['pt-BR']; // demais idiomas pausados até a revisão dos textos (arquivos mantidos em /i18n)
   var LANG_META = {
     'pt-BR': '🇧🇷 PT', en: '🇺🇸 EN', es: '🇪🇸 ES', fr: '🇫🇷 FR',
     de: '🇩🇪 DE', it: '🇮🇹 IT', zh: '🇨🇳 ZH', ja: '🇯🇵 JA'
@@ -139,6 +139,7 @@
 
   function buildSwitchers() {
     document.querySelectorAll('.tf-lang-switch').forEach(function (sel) {
+      if (SUPPORTED_LANGS.length < 2) { sel.style.display = 'none'; return; }
       if (!sel.dataset.tfBuilt) {
         sel.dataset.tfBuilt = '1';
         SUPPORTED_LANGS.forEach(function (code) {
