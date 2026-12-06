@@ -720,7 +720,7 @@
     "hero_title_top": "Política de",
     "hero_title_bottom": "Privacidade",
     "hero_subtitle": "Como a Trem Forge coleta, usa e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD).",
-    "updated_at": "Última atualização: agosto de 2026",
+    "updated_at": "Última atualização: dezembro de 2026",
     "toc_1": "Controlador",
     "toc_2": "Dados coletados",
     "toc_3": "Finalidade e base legal",
@@ -737,7 +737,7 @@
     "s2_li1_label": "Dados de cadastro:",
     "s2_li1_text": "nome, e-mail e senha (armazenada com hash, nunca em texto puro), ao criar uma conta;",
     "s2_li2_label": "Dados de contato e formulário:",
-    "s2_li2_text": "nome, e-mail, telefone e descrição do projeto, ao enviar um formulário de solicitação;",
+    "s2_li2_text": "nome, e-mail, telefone, empresa, orçamento estimado, prazo e descrição do projeto, ao enviar o formulário de pedido de proposta (recebido por meio do Formspree);",
     "s2_li3_label": "Dados de pagamento:",
     "s2_li3_text": "processados diretamente pelo Mercado Pago (BRL) ou Stripe (USD) — a Trem Forge não armazena números de cartão de crédito;",
     "s2_li4_label": "Dados de uso do chat de IA:",
@@ -790,7 +790,9 @@
     "footer_copy": "© 2026 TREM FORGE — todas as estações, uma só viagem",
     "footer_home": "Início",
     "footer_privacy": "Política de Privacidade",
-    "footer_terms": "Termos de Uso"
+    "footer_terms": "Termos de Uso",
+    "s4_li7_text": "— recebimento dos pedidos enviados pelo formulário do site;",
+    "s4_li8_text": "— hospedagem e entrega do site e armazenamento dos dados de contas;"
   },
   "docs": {
     "page_title": "Documentação — Trem Forge",
