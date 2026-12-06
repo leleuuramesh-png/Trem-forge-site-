@@ -197,6 +197,7 @@
     padding:6px 8px; font-size:13px; font-family:'Inter',sans-serif; cursor:pointer;
   }
 </style>
+<style>[hidden]{display:none !important} @media (max-width:600px){.nav-right .nav-cta{display:none !important}}</style>
 </head>
 <body>
 
@@ -208,14 +209,14 @@
     </a>
     <div class="nav-links">
       <a href="/#agentes" data-i18n="templates.nav_product">Produto</a>
-      <a href="/#trilho" data-i18n="templates.nav_solutions">Soluções</a>
-      <a href="/#planos" data-i18n="templates.nav_pricing">Preços</a>
+      <a hidden href="/#trilho" data-i18n="templates.nav_solutions">Soluções</a>
+      <a hidden href="/#planos" data-i18n="templates.nav_pricing">Preços</a>
       <a href="/templates.html" class="active" data-i18n="templates.nav_templates">Templates</a>
-      <a href="/docs.html" data-i18n="templates.nav_developers">Desenvolvedores</a>
+      <a hidden href="/docs.html" data-i18n="templates.nav_developers">Desenvolvedores</a>
     </div>
     <div class="nav-right">
       <select class="tf-lang-switch" id="tfLangSwitch" aria-label="Idioma / Language"></select>
-      <a href="/#embarcar" class="nav-cta" data-i18n="templates.nav_cta">Criar meu software</a>
+      <a href="/#embarcar" class="nav-cta" data-i18n="templates.nav_cta">Pedir orçamento</a>
       <button class="nav-toggle" id="navToggle" data-i18n-aria-label="templates.nav_toggle_aria" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -223,11 +224,11 @@
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="/#agentes" data-i18n="templates.nav_product">Produto</a>
-    <a href="/#trilho" data-i18n="templates.nav_solutions">Soluções</a>
-    <a href="/#planos" data-i18n="templates.nav_pricing">Preços</a>
+    <a hidden href="/#trilho" data-i18n="templates.nav_solutions">Soluções</a>
+    <a hidden href="/#planos" data-i18n="templates.nav_pricing">Preços</a>
     <a href="/templates.html" data-i18n="templates.nav_templates">Templates</a>
-    <a href="/docs.html" data-i18n="templates.nav_developers">Desenvolvedores</a>
-    <a href="/#embarcar" data-i18n="templates.mobile_cta">Criar meu software →</a>
+    <a hidden href="/docs.html" data-i18n="templates.nav_developers">Desenvolvedores</a>
+    <a href="/#embarcar" data-i18n="templates.mobile_cta">Pedir orçamento →</a>
   </div>
 </nav>
 
@@ -238,13 +239,9 @@
   <div class="wrap" style="position:relative;">
     <span class="eyebrow glass" data-i18n="templates.eyebrow">🛤️ Galeria de exemplos</span>
     <h1><span class="glow-text" data-i18n="templates.hero_title_top">O que já saiu</span><br><span data-i18n="templates.hero_title_bottom">dos trilhos</span></h1>
-    <p data-i18n="templates.hero_subtitle">Uma amostra do que os agentes de IA da Trem Forge conseguem construir — do brief inicial ao deploy, sem escalas.</p>
+    <p data-i18n="templates.hero_subtitle">Projetos da casa e conceitos ilustrativos do que você pode pedir.</p>
   </div>
 </section>
-
-<div class="placeholder-note" data-i18n="templates.placeholder_note">
-  ⚠ Os projetos abaixo são exemplos ilustrativos de placeholder. Edite o array PROJECTS no final do arquivo (dentro da tag &lt;script&gt;) para trocar por projetos reais — veja o guia de campos nos comentários ao lado do array.
-</div>
 
 <div class="filters" id="filters">
   <button class="filter-btn active" data-filter="todos" data-i18n="templates.filter_all">Todos</button>
@@ -264,8 +261,8 @@
 <section class="final-cta">
   <div class="wrap">
     <h2><span class="glow-text" data-i18n="templates.final_cta_title">Sua ideia é a próxima</span></h2>
-    <p data-i18n="templates.final_cta_subtitle">Descreva o que você quer construir e veja os agentes de IA colocarem no trilho.</p>
-    <a href="/#embarcar" class="btn-premium" data-i18n="templates.final_cta_button">Criar meu software →</a>
+    <p data-i18n="templates.final_cta_subtitle">Descreva o que você precisa e receba uma proposta.</p>
+    <a href="/#embarcar" class="btn-premium" data-i18n="templates.final_cta_button">Pedir orçamento →</a>
   </div>
 </section>
 
@@ -304,7 +301,7 @@
         id: 'trem-forge',
         cat: 'site', tag: 'Site',
         title: 'Trem Forge',
-        desc: 'Landing page e plataforma de agentes de IA que levam uma ideia do zero ao software pronto para produção.',
+        desc: 'Site da Trem Forge, com chat de IA e formulário de pedido de projeto.',
         stack: ['HTML/CSS', 'Netlify Functions', 'Formspree'],
         link: 'https://tremforge.com/', image: 'images/projetos/trem-forge.png', emoji: '🚂',
         gradient: 'linear-gradient(135deg,#3b1f0f,#ff5a1f33)'
