@@ -2,3 +2,7 @@
 # /.netlify/functions/<nome> — reescreve (200, transparente pro browser)
 # para o catch-all em functions/api/[[route]].js.
 /.netlify/functions/*  /api/:splat  200
+
+# Documentação oculta até ser reescrita
+/docs.html  /  302
+/docs  /  302
