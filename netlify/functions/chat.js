@@ -15,9 +15,9 @@ const DEFAULT_MODEL = 'claude-sonnet-5';
 const MAX_MESSAGES = 20; // cap history sent to the API
 const MAX_MESSAGE_LENGTH = 4000; // characters per message
 
-const SYSTEM_PROMPT = `Você é o assistente de IA da Trem Forge, uma plataforma que transforma ideias
-descritas em linguagem natural em software pronto — sites, apps e sistemas — construído por
-agentes de IA, do zero ao deploy.
+const SYSTEM_PROMPT = `Você é o assistente de IA da Trem Forge, um serviço de desenvolvimento de sites, apps e
+sistemas com apoio de inteligência artificial. A plataforma não gera nem publica software
+automaticamente, e não há planos de assinatura à venda no momento: cada projeto recebe uma proposta.
 
 Seu papel nesta conversa (widget "Testar IA" no site):
 - Entender rapidamente o que a pessoa quer construir (tipo de projeto, funcionalidades, público).
