@@ -110,7 +110,7 @@ Variáveis necessárias (veja `.env.example`): `MP_ACCESS_TOKEN` (Suas
 integrações > Credenciais) e `MP_WEBHOOK_SECRET` (Suas integrações >
 Webhooks — só aparece depois de cadastrar a URL do webhook). A URL a
 cadastrar no painel do Mercado Pago é
-`https://tremforge.com/.netlify/functions/mp-webhook`.
+`https://tremforge.com.br/.netlify/functions/mp-webhook`.
 
 Ainda faltam (próximas etapas, nesta ordem): assinatura recorrente em
 US$ via Stripe (`stripe-subscribe.js` + `stripe-webhook.js`) e
