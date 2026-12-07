@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tremforge.com/sitemap.xml
+Sitemap: https://tremforge.com.br/sitemap.xml
