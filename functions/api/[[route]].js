@@ -55,6 +55,9 @@ const HANDLERS = {
   'stripe-webhook': () => require('../../netlify/functions/stripe-webhook.js'),
   'track': () => require('../../netlify/functions/track.js'),
   'chat': () => require('../../netlify/functions/chat.js'),
+  'site-generate': () => require('../../netlify/functions/site-generate.js'),
+  'site-list': () => require('../../netlify/functions/site-list.js'),
+  'site-view': () => require('../../netlify/functions/site-view.js'),
 };
 
 function headersToObject(headers) {
@@ -142,7 +145,8 @@ export async function onRequest(context) {
   const routeParts = Array.isArray(params.route) ? params.route : [params.route];
   const routeName = routeParts.filter(Boolean).join('/');
 
-  const loadHandler = HANDLERS[routeName];
+  // site-view recebe o id na URL (/api/site-view/<id>); as demais rotas são fixas.
+  const loadHandler = HANDLERS[routeName] || (routeParts[0] === 'site-view' ? HANDLERS['site-view'] : null);
   if (!loadHandler) {
     return new Response(JSON.stringify({ error: `Rota desconhecida: ${routeName}` }), {
       status: 404,

@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/*", "/.netlify/functions/*"],
+  "include": ["/api/*", "/.netlify/functions/*", "/s/*"],
   "exclude": []
 }

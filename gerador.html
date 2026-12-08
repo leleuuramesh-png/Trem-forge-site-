@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar meu site — Trem Forge</title>
+<meta name="description" content="Descreva seu negócio e a IA monta um site de uma página para você.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="/images/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0D0704; --card:#170E08; --line:#2E1D12; --primary:#FF5A1F; --primary-light:#FFB347;
+         --text:#F3F4F6; --text-mute:#CBC0B4; --text-faint:#8C7C6E; --input:#0f0905; --danger:#F87171; --ok:#34D399;
+         --grad:linear-gradient(135deg,#E8460C,#FFB347); }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; min-height:100vh; padding-bottom:60px;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2{font-family:'Geist','Inter',sans-serif; letter-spacing:-.015em;}
+  .top{display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--line);}
+  .top a.back{color:var(--text-mute); font-size:14px;}
+  .coins{font-size:14px; color:var(--primary-light); font-weight:600;}
+  .wrap{max-width:760px; margin:0 auto; padding:24px 16px;}
+  h1{font-size:28px; margin-bottom:8px;}
+  .sub{color:var(--text-mute); line-height:1.5; margin-bottom:20px; font-size:15px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:18px;}
+  .card h2{font-size:18px; margin-bottom:12px;}
+  label{display:block; font-size:13px; color:var(--text-mute); margin:12px 0 5px; font-weight:500;}
+  input,textarea{width:100%; background:var(--input); border:1px solid var(--line); color:var(--text);
+         border-radius:10px; padding:11px 12px; font:inherit; font-size:15px;}
+  textarea{min-height:84px; resize:vertical;}
+  input:focus,textarea:focus{outline:none; border-color:var(--primary);}
+  .row{display:grid; grid-template-columns:1fr; gap:0 12px;}
+  @media(min-width:600px){ .row{grid-template-columns:1fr 1fr;} }
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer; font:inherit;
+       font-weight:600; font-size:15px; padding:13px 20px; border-radius:12px; background:var(--grad); color:#1a0a02; width:100%; margin-top:16px;}
+  .btn:disabled{opacity:.55; cursor:not-allowed;}
+  .btn.ghost{background:transparent; color:var(--text); border:1px solid var(--line); width:auto; margin:0;}
+  .hint{font-size:12.5px; color:var(--text-faint); margin-top:6px; line-height:1.4;}
+  .err{color:var(--danger); font-size:14px; margin-top:12px; display:none; line-height:1.4;}
+  .err a{text-decoration:underline;}
+  .ok{color:var(--ok);}
+  .preview-head{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  .preview-head .actions{display:flex; gap:8px; flex-wrap:wrap;}
+  iframe{width:100%; height:520px; border:1px solid var(--line); border-radius:12px; background:#fff;}
+  .sites{display:flex; flex-direction:column; gap:8px;}
+  .site-item{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--input);
+             border:1px solid var(--line); border-radius:12px; padding:10px 12px;}
+  .site-item b{font-size:15px;} .site-item small{display:block; color:var(--text-faint); font-size:12px; margin-top:2px;}
+  .loading{display:none; text-align:center; padding:26px 10px; color:var(--text-mute);}
+  .loading .dot{display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--primary); animation:p 1s infinite alternate; margin:0 2px;}
+  .loading .dot:nth-child(2){animation-delay:.2s;} .loading .dot:nth-child(3){animation-delay:.4s;}
+  @keyframes p{from{opacity:.25; transform:scale(.8);} to{opacity:1; transform:scale(1.1);}}
+  .notice{font-size:13px; color:var(--text-faint); line-height:1.5; border-left:3px solid var(--primary); padding-left:10px; margin-top:14px;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="/painel.html">← Painel</a>
+  <span class="coins">Créditos: <span id="coinsNum">–</span> · <a href="/checkout.html" style="text-decoration:underline">comprar</a></span>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <h1>Crie o site do seu negócio</h1>
+  <p class="sub">Conte sobre o seu negócio e a IA monta um site de uma página, pronto para ver no celular e baixar. Criar custa <b>20 créditos</b> e cada ajuste custa <b>10</b>.</p>
+
+  <div class="card" id="formCard">
+    <h2>Sobre o seu negócio</h2>
+    <label for="nome">Nome do negócio *</label>
+    <input id="nome" maxlength="80" placeholder="Ex.: Studio Bela Unha">
+    <label for="negocio">O que você faz ou vende? *</label>
+    <textarea id="negocio" maxlength="600" placeholder="Ex.: Manicure e pedicure com hora marcada, atendimento em domicílio e no estúdio..."></textarea>
+    <div class="row">
+      <div><label for="publico">Quem são seus clientes?</label><input id="publico" maxlength="200" placeholder="Ex.: mulheres da região"></div>
+      <div><label for="cidade">Cidade / região</label><input id="cidade" maxlength="80" placeholder="Ex.: Osasco, SP"></div>
+      <div><label for="whatsapp">WhatsApp (com DDD)</label><input id="whatsapp" inputmode="tel" maxlength="20" placeholder="11999999999"></div>
+      <div><label for="email">E-mail</label><input id="email" type="email" maxlength="120" placeholder="contato@seunegocio.com"></div>
+      <div><label for="instagram">Instagram</label><input id="instagram" maxlength="80" placeholder="@seunegocio"></div>
+      <div><label for="estilo">Estilo e cores</label><input id="estilo" maxlength="200" placeholder="Ex.: delicado, rosa e dourado"></div>
+    </div>
+    <label for="extras">Algo mais que deve aparecer?</label>
+    <textarea id="extras" maxlength="800" placeholder="Horário de atendimento, serviços principais, diferenciais..."></textarea>
+    <p class="hint">A IA só usa o que você escrever aqui. Ela não inventa telefone, preço nem depoimento.</p>
+    <button class="btn" id="btnGerar">Gerar meu site (20 créditos)</button>
+    <p class="err" id="err1"></p>
+  </div>
+
+  <div class="loading" id="loading">
+    <div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <p style="margin-top:10px">Montando seu site... isso leva de 30 a 90 segundos. Não feche esta página.</p>
+  </div>
+
+  <div class="card" id="resultCard" hidden>
+    <div class="preview-head">
+      <h2 id="resultTitle">Seu site</h2>
+      <div class="actions">
+        <a class="btn ghost" id="btnAbrir" target="_blank" rel="noopener">Abrir em tela cheia</a>
+        <button class="btn ghost" id="btnBaixar">Baixar HTML</button>
+      </div>
+    </div>
+    <iframe id="frame" title="Prévia do site" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <label for="instrucao">Quer mudar algo? (10 créditos)</label>
+    <textarea id="instrucao" maxlength="800" placeholder="Ex.: deixe as cores mais escuras e coloque o horário de atendimento no topo"></textarea>
+    <button class="btn" id="btnAjustar">Pedir ajuste</button>
+    <p class="err" id="err2"></p>
+    <p class="notice">O site criado é um ponto de partida de uma página. Para publicá-lo com o seu próprio domínio, ou para algo mais completo, peça um orçamento do serviço sob medida.</p>
+  </div>
+
+  <div class="card" id="listCard" hidden>
+    <h2>Meus sites</h2>
+    <div class="sites" id="sites"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var current = null; // { id, title, previewUrl }
+
+  function api(path, opts){
+    return fetch('/.netlify/functions/' + path, opts).then(function(r){
+      return r.json().then(function(d){ return { status: r.status, data: d }; });
+    });
+  }
+  function showErr(id, res){
+    var el = $(id), msg = (res && res.data && res.data.error) || 'Erro de conexão. Tente novamente.';
+    el.innerHTML = '';
+    el.appendChild(document.createTextNode(msg + ' '));
+    if (res && res.data && res.data.needCredits){
+      var a = document.createElement('a'); a.href = '/checkout.html'; a.textContent = 'Comprar créditos';
+      el.appendChild(a);
+    }
+    el.style.display = 'block';
+  }
+  function setCoins(n){ if (typeof n === 'number') $('coinsNum').textContent = n; }
+
+  function showSite(site){
+    current = site;
+    $('resultTitle').textContent = site.title || 'Seu site';
+    $('frame').src = site.previewUrl + '?t=' + Date.now();
+    $('btnAbrir').href = site.previewUrl;
+    $('resultCard').hidden = false;
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function busy(on){
+    $('loading').style.display = on ? 'block' : 'none';
+    $('btnGerar').disabled = on; $('btnAjustar').disabled = on;
+  }
+
+  function loadList(){
+    api('site-list').then(function(res){
+      if (res.status === 401){ location.href = '/login.html?next=' + encodeURIComponent('/gerador.html'); return; }
+      setCoins(res.data.coinsBalance);
+      var box = $('sites'); box.innerHTML = '';
+      var sites = res.data.sites || [];
+      $('listCard').hidden = sites.length === 0;
+      sites.forEach(function(s){
+        var row = document.createElement('div'); row.className = 'site-item';
+        var info = document.createElement('div');
+        var b = document.createElement('b'); b.textContent = s.title || 'Site';
+        var sm = document.createElement('small'); sm.textContent = 'Atualizado em ' + new Date(s.updatedAt).toLocaleDateString('pt-BR');
+        info.appendChild(b); info.appendChild(sm);
+        var acts = document.createElement('div'); acts.style.display = 'flex'; acts.style.gap = '6px';
+        var open = document.createElement('button'); open.className = 'btn ghost'; open.textContent = 'Abrir';
+        open.onclick = function(){ showSite(s); };
+        var del = document.createElement('button'); del.className = 'btn ghost'; del.textContent = 'Apagar';
+        del.onclick = function(){
+          if (!confirm('Apagar este site? Não dá para desfazer.')) return;
+          api('site-list', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ delete: s.id }) })
+            .then(function(){ if (current && current.id === s.id){ current = null; $('resultCard').hidden = true; } loadList(); });
+        };
+        acts.appendChild(open); acts.appendChild(del);
+        row.appendChild(info); row.appendChild(acts); box.appendChild(row);
+      });
+    });
+  }
+
+  function send(body, errId){
+    $(errId).style.display = 'none';
+    busy(true);
+    return api('site-generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(res){
+        busy(false);
+        if (res.status === 401){ location.href = '/login.html?next=' + encodeURIComponent('/gerador.html'); return; }
+        if (!res.data.ok){ showErr(errId, res); return; }
+        setCoins(res.data.coinsBalance);
+        showSite(res.data.site);
+        $('instrucao').value = '';
+        loadList();
+      })
+      .catch(function(){ busy(false); showErr(errId, null); });
+  }
+
+  $('btnGerar').onclick = function(){
+    var b = {};
+    ['nome','negocio','publico','cidade','whatsapp','email','instagram','estilo','extras'].forEach(function(k){ b[k] = $(k).value; });
+    send({ briefing: b }, 'err1');
+  };
+  $('btnAjustar').onclick = function(){
+    if (!current) return;
+    send({ siteId: current.id, instrucao: $('instrucao').value }, 'err2');
+  };
+  $('btnBaixar').onclick = function(){
+    if (!current) return;
+    api('site-list?id=' + encodeURIComponent(current.id)).then(function(res){
+      if (!res.data.site) return;
+      var blob = new Blob([res.data.site.html], { type: 'text/html;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'site-' + (res.data.site.title || 'trem-forge').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.html';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  };
+
+  api('auth-me').then(function(res){
+    if (!res.data.user){ location.href = '/login.html?next=' + encodeURIComponent('/gerador.html'); return; }
+    setCoins(res.data.user.coinsBalance || 0);
+    $('app').hidden = false;
+    loadList();
+  }).catch(function(){ location.href = '/login.html?next=' + encodeURIComponent('/gerador.html'); });
+})();
+</script>
+</body>
+</html>
