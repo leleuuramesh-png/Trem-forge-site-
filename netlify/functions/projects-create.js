@@ -72,6 +72,13 @@ exports.handler = async (event) => {
     return json(400, { error: `Limite de ${MAX_PROJECTS_PER_USER} projetos por conta atingido.` });
   }
 
+  // Plano grátis: até 5 projetos. Plano pago ativo: até MAX_PROJECTS_PER_USER.
+  const FREE_MAX_PROJECTS = 5;
+  const hasActivePlan = !!user.plan && user.planStatus === 'active';
+  if (!hasActivePlan && user.projects.length >= FREE_MAX_PROJECTS) {
+    return json(400, { error: `O plano Grátis permite até ${FREE_MAX_PROJECTS} projetos. Assine o Pro para ter mais.` });
+  }
+
   const now = new Date().toISOString();
   const project = {
     id: generateProjectId(),
