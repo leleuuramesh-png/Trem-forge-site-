@@ -73,9 +73,13 @@ exports.handler = async (event) => {
   }
 
   const planKey = String(data.plan || '').trim();
+  // Business pausado: por enquanto só o Pro está à venda.
+  if (planKey === 'business') {
+    return json(400, { error: 'Este plano não está disponível no momento.' });
+  }
   const plan = PLAN_CONFIG[planKey];
   if (!plan) {
-    return json(400, { error: 'Plano inválido. Use "pro" ou "business".' });
+    return json(400, { error: 'Plano inválido. Use "pro".' });
   }
 
   const user = raw.user;
