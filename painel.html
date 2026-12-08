@@ -267,7 +267,7 @@
         <h2 data-i18n="painel.coins.title">Créditos</h2>
         <div class="stat-row"><span class="num" id="coinsNum">0</span><span class="unit" data-i18n="painel.coins.unit">créditos</span></div>
         <div class="stat-sub" data-i18n="painel.coins.sub">Ganhe créditos completando o checklist e indicando amigos.</div>
-        <a hidden href="/checkout.html" class="mini-btn" style="display:none;" data-i18n="painel.coins.btn_buy">Comprar créditos</a>
+        <a href="/checkout.html" class="mini-btn" style="display:inline-block; margin-top:12px; text-decoration:none;" data-i18n="painel.coins.btn_buy">Comprar créditos</a>
       </div>
 
       <div class="card full" id="planCard">
@@ -709,7 +709,6 @@
       return; // já tem assinatura ativa/pendente, não mostra opções de assinar de novo
     }
 
-    return; // novas assinaturas pausadas (o cancelamento acima continua disponível)
 
     var planCfg = planConfig();
     Object.keys(planCfg).forEach(function(key){
@@ -1117,7 +1116,7 @@
 
       // Veio do login pra terminar uma assinatura (?assinar=pro|business)?
       var planoPendente = params.get('assinar');
-      if (false && (planoPendente === 'pro' || planoPendente === 'business')) { // assinaturas pausadas
+      if (planoPendente === 'pro' || planoPendente === 'business') {
         notify(T('painel.plan.toast_preparing_title','Preparando sua assinatura'), T('painel.plan.toast_preparing_msg','Redirecionando pro pagamento...'), '💳');
         fetch('/.netlify/functions/mp-subscribe', {
           method: 'POST',
