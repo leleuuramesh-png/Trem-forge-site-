@@ -528,7 +528,6 @@
   function planConfig(){
     return {
       pro:      { label: T('painel.plan.pro_name','Pro'),      priceBRL:49,  priceUSD:9 },
-      business: { label: T('painel.plan.business_name','Business'), priceBRL:199, priceUSD:39 },
     };
   }
   function planStatusLabels(){
@@ -719,9 +718,7 @@
       var subscribeLabel = T('painel.plan.btn_subscribe_template','Assinar {plan}').split('{plan}').join(p.label);
       card.innerHTML = '<div class="sc-name">' + escapeHtml(p.label) + '</div>' +
         '<div class="sc-price">R$ ' + p.priceBRL + '<span>' + escapeHtml(T('painel.plan.per_month','/mês')) + '</span></div>' +
-        '<button class="mini-btn" data-subscribe="' + key + '" data-provider="mercadopago" type="button">' + escapeHtml(subscribeLabel) + '</button>' +
-        '<div class="sc-price" style="margin-top:8px;">US$ ' + p.priceUSD + '<span>' + escapeHtml(T('painel.plan.per_month','/mês')) + '</span></div>' +
-        '<button class="mini-btn" data-subscribe="' + key + '" data-provider="stripe" type="button">' + escapeHtml(T('painel.plan.btn_stripe','Pagar em US$ (Stripe)')) + '</button>';
+        '<button class="mini-btn" data-subscribe="' + key + '" data-provider="mercadopago" type="button">' + escapeHtml(subscribeLabel) + '</button>';
       box.appendChild(card);
     });
     box.querySelectorAll('[data-subscribe]').forEach(function(btn){

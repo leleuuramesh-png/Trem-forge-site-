@@ -192,7 +192,7 @@
       <span class="num" id="coinsNum">0</span><span class="unit" data-i18n="checkout.balance_unit">créditos disponíveis</span>
     </div>
 
-    <div class="currency-toggle" id="currencyToggle">
+    <div class="currency-toggle" id="currencyToggle" hidden style="display:none">
       <button type="button" data-currency="brl" data-i18n="checkout.currency_brl">R$ Real</button>
       <button type="button" data-currency="usd" data-i18n="checkout.currency_usd">US$ Dólar</button>
     </div>
@@ -223,7 +223,7 @@ TremForgeI18n.init().then(function(){
     power:   { labelKey: 'checkout.packages.power_label', coins: 700, priceBRL: 99, priceUSD: 20 },
   };
 
-  var currency = localStorage.getItem('tf_checkout_currency') === 'usd' ? 'usd' : 'brl';
+  var currency = 'brl'; // cobrança em US$ (Stripe) desativada por enquanto
 
   // ---------- Tema claro/escuro ----------
   (function initTheme(){
