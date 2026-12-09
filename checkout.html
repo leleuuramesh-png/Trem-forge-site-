@@ -342,6 +342,12 @@ TremForgeI18n.init().then(function(){
       });
   }
 
+  // Ao voltar do checkout (botão "voltar" do navegador), o Chrome restaura a página
+  // congelada, com o botão em "Redirecionando...". Recarrega o estado dos botões.
+  window.addEventListener('pageshow', function(ev){
+    if (ev.persisted) { renderPackages(); }
+  });
+
   // ---------- Carrega usuário (auth-me) ----------
   fetch('/.netlify/functions/auth-me')
     .then(function(r){ return r.json(); })
