@@ -287,7 +287,7 @@ TremForgeI18n.init().then(function(){
         '<div class="p-coins">' + p.coins + '<span> ' + t('checkout.coins_unit') + '</span></div>' +
         '<div class="p-price">' + priceLabel + '</div>' +
         '<button data-buy="' + key + '" data-provider="mercadopago" type="button">Pagar com Mercado Pago</button>' +
-        '<button data-buy="' + key + '" data-provider="stripe" type="button" style="margin-top:8px; background:transparent; color:var(--text); border:1px solid var(--line);">Pagar com cartão (Stripe)</button>';
+        '<button data-buy="' + key + '" data-provider="stripe" type="button" style="margin-top:8px; background:transparent; color:var(--text); border:1px solid var(--line);">Pagar com Pix ou cartão (Stripe)</button>';
       box.appendChild(card);
     });
     box.querySelectorAll('[data-buy]').forEach(function(btn){
