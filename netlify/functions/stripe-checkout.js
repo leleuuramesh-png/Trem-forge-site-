@@ -52,7 +52,11 @@ exports.handler = async (event) => {
 
   const packageKey = String(data.package || '').trim();
   const pack = COIN_PACKAGES[packageKey];
-  if (!pack || !pack.priceUSD) {
+  // Moeda: BRL por padrão (cartão e Pix, conforme ativado no painel da Stripe);
+  // USD só se pedido explicitamente.
+  const currency = String(data.currency || 'brl').toLowerCase() === 'usd' ? 'usd' : 'brl';
+  const price = currency === 'usd' ? pack && pack.priceUSD : pack && pack.priceBRL;
+  if (!pack || !price) {
     return json(400, { error: 'Pacote inválido. Use "starter", "popular" ou "power".' });
   }
 
@@ -63,7 +67,7 @@ exports.handler = async (event) => {
   // que o webhook usa pra achar de volta o registro em stripeCheckoutsStore.
   const purchaseId = `coins_stripe_${user.id}_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
 
-  console.log('stripe-checkout: pedido de compra —', user.email, '| pacote =', packageKey, '| purchaseId =', purchaseId);
+  console.log('stripe-checkout: pedido de compra —', user.email, '| pacote =', packageKey, '| moeda =', currency, '| purchaseId =', purchaseId);
 
   // Reaproveita o Customer da Stripe se o usuário já tem um (criado aqui
   // ou em stripe-subscribe.js) — evita duplicar cadastro de cliente.
@@ -96,8 +100,8 @@ exports.handler = async (event) => {
       line_items: [
         {
           price_data: {
-            currency: 'usd',
-            unit_amount: Math.round(pack.priceUSD * 100), // Stripe trabalha em centavos
+            currency,
+            unit_amount: Math.round(price * 100), // Stripe trabalha em centavos
             product_data: {
               name: `Trem Forge — ${pack.coins} créditos (${pack.label})`,
             },

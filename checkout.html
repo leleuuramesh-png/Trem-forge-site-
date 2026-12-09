@@ -286,11 +286,12 @@ TremForgeI18n.init().then(function(){
         '<div class="p-name">' + t(p.labelKey) + '</div>' +
         '<div class="p-coins">' + p.coins + '<span> ' + t('checkout.coins_unit') + '</span></div>' +
         '<div class="p-price">' + priceLabel + '</div>' +
-        '<button data-buy="' + key + '" type="button">' + t('checkout.btn_buy') + '</button>';
+        '<button data-buy="' + key + '" data-provider="mercadopago" type="button">Pagar com Mercado Pago</button>' +
+        '<button data-buy="' + key + '" data-provider="stripe" type="button" style="margin-top:8px; background:transparent; color:var(--text); border:1px solid var(--line);">Pagar com cartão (Stripe)</button>';
       box.appendChild(card);
     });
     box.querySelectorAll('[data-buy]').forEach(function(btn){
-      btn.addEventListener('click', function(){ buyPackage(btn.getAttribute('data-buy'), btn); });
+      btn.addEventListener('click', function(){ buyPackage(btn.getAttribute('data-buy'), btn, btn.getAttribute('data-provider')); });
     });
   }
 
@@ -314,21 +315,22 @@ TremForgeI18n.init().then(function(){
     updateButtons();
   }
 
-  function buyPackage(packageKey, btn){
+  function buyPackage(packageKey, btn, provider){
+    var original = btn.textContent;
     btn.disabled = true;
     btn.textContent = t('checkout.btn_buy_loading');
-    var endpoint = currency === 'usd' ? '/.netlify/functions/stripe-checkout' : '/.netlify/functions/mp-checkout';
+    var endpoint = provider === 'stripe' ? '/.netlify/functions/stripe-checkout' : '/.netlify/functions/mp-checkout';
     fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ package: packageKey }),
+      body: JSON.stringify({ package: packageKey, currency: 'brl' }),
     })
       .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, data: d }; }); })
       .then(function(res){
         if (!res.ok || !res.data.checkoutUrl) {
           notify(t('checkout.toast_error_title'), res.data.error || '', '⚠️');
           btn.disabled = false;
-          btn.textContent = t('checkout.btn_buy');
+          btn.textContent = original;
           return;
         }
         window.location.href = res.data.checkoutUrl;
@@ -336,7 +338,7 @@ TremForgeI18n.init().then(function(){
       .catch(function(){
         notify(t('checkout.toast_conn_error_title'), t('checkout.toast_conn_error_msg'), '⚠️');
         btn.disabled = false;
-        btn.textContent = t('checkout.btn_buy');
+        btn.textContent = original;
       });
   }
 

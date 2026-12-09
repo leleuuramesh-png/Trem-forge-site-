@@ -187,6 +187,12 @@ exports.handler = async (event) => {
 
   const obj = stripeEvent.data.object;
 
+  // Pix e alguns métodos confirmam depois: async_payment_succeeded também credita
+  // (o registro "credited" impede creditar duas vezes).
+  if (stripeEvent.type === 'checkout.session.async_payment_succeeded' && obj.mode === 'payment') {
+    return handleCoinsPaymentCompleted(obj);
+  }
+
   if (stripeEvent.type === 'checkout.session.completed') {
     if (obj.mode === 'payment') {
       return handleCoinsPaymentCompleted(obj);
