@@ -92,11 +92,23 @@ exports.handler = async (event) => {
 
   const siteUrl = (process.env.SITE_URL || `https://${event.headers.host}`).replace(/\/$/, '');
 
-  let session;
-  try {
-    session = await stripe.checkout.sessions.create({
+  async function createCustomer() {
+    const customer = await stripe.customers.create({
+      email: user.email,
+      name: user.name || undefined,
+      metadata: { userId: user.id },
+    });
+    await stripeCustomersStore().set(customer.id, user.email);
+    user.stripeCustomerId = customer.id;
+    await usersStore().setJSON(user.email, user);
+    console.log('stripe-checkout: novo customer Stripe criado —', customer.id, 'para', user.email);
+    return customer.id;
+  }
+
+  function buildSession(customer) {
+    return stripe.checkout.sessions.create({
       mode: 'payment',
-      customer: customerId,
+      customer,
       line_items: [
         {
           price_data: {
@@ -114,9 +126,23 @@ exports.handler = async (event) => {
       success_url: `${siteUrl}/checkout.html?compra=ok`,
       cancel_url: `${siteUrl}/checkout.html?compra=cancelada`,
     });
+  }
+
+  let session;
+  try {
+    try {
+      session = await buildSession(customerId);
+    } catch (err) {
+      // Customer antigo (de outro modo/chave da Stripe) não existe mais: cria outro e tenta de novo.
+      const missing = err && (err.code === 'resource_missing' || /No such customer/i.test(String(err.message || '')));
+      if (!missing) throw err;
+      console.warn('stripe-checkout: customer', customerId, 'não encontrado — recriando.');
+      customerId = await createCustomer();
+      session = await buildSession(customerId);
+    }
     console.log('stripe-checkout: checkout session criada —', session.id);
   } catch (err) {
-    console.error('stripe-checkout: falha ao criar checkout session:', err);
+    console.error('stripe-checkout: falha ao criar checkout session:', err && err.message, err && err.code);
     return json(502, { error: 'Não foi possível iniciar o checkout da Stripe agora. Tente novamente.' });
   }
 
