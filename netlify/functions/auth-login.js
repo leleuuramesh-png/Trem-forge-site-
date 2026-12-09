@@ -25,7 +25,7 @@ async function sendTwoFactorEmail(email, name, code) {
     throw new Error('RESEND_API_KEY não configurada nas variáveis de ambiente.');
   }
 
-  const fromAddress = process.env.RESEND_FROM || 'Trem Forge <no-reply@tremforge.com>';
+  const fromAddress = process.env.RESEND_FROM || 'Trem Forge <no-reply@tremforge.com.br>';
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
