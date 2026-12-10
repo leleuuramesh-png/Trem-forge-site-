@@ -269,7 +269,11 @@ TremForgeI18n.init().then(function(){
     var compra = params.get('compra');
     if (compra === 'ok') document.getElementById('bannerOk').classList.add('show');
     if (compra === 'pendente') document.getElementById('bannerPending').classList.add('show');
-    if (compra === 'falhou') document.getElementById('bannerError').classList.add('show');
+    if (compra === 'falhou' || compra === 'cancelada') document.getElementById('bannerError').classList.add('show');
+    // Tira o parâmetro da URL: ao recarregar a página o aviso não volta.
+    if (compra && window.history && history.replaceState) {
+      try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+    }
   }
 
   // ---------- Renderiza os pacotes ----------
