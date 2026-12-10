@@ -1805,7 +1805,7 @@
       }
       removeTyping();
 
-      if (!res.ok) throw new Error(data.error || window.TremForgeI18n.t('chat_demo.erro_consulta', 'Erro ao consultar a IA'));
+      if (!res.ok) throw new Error((data.error || window.TremForgeI18n.t('chat_demo.erro_consulta', 'Erro ao consultar a IA')) + (data.detail ? ' (' + data.detail + ')' : ''));
 
       appendMessage('assistant', data.reply || '...');
       chatHistory.push({ role: 'assistant', content: data.reply || '' });
