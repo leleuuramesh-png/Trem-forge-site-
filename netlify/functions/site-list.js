@@ -31,7 +31,7 @@ exports.handler = async (event) => {
     if (!ids.includes(String(id))) return json(404, { error: 'Site não encontrado.' });
     const site = await sitesStore().get(String(id), { type: 'json' });
     if (!site || site.email !== user.email) return json(404, { error: 'Site não encontrado.' });
-    return json(200, { site });
+    return json(200, { site: Object.assign({}, site, { html: String(site.html || '').replace(/\{\{ANO\}\}/g, String(new Date().getFullYear())) }) });
   }
 
   const sites = [];

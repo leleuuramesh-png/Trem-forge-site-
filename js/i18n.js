@@ -98,7 +98,11 @@
 
     var nodes = root.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
-      nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+      var k = nodes[i].getAttribute('data-i18n');
+      var txt = t(k);
+      // Rodapé: o ano de copyright acompanha o ano atual do visitante.
+      if (/copyright|footer_copy/.test(k)) txt = String(txt).replace(/\b20\d\d\b/, String(new Date().getFullYear()));
+      nodes[i].textContent = txt;
     }
 
     var htmlNodes = root.querySelectorAll('[data-i18n-html]');

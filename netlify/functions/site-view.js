@@ -48,6 +48,6 @@ exports.handler = async (event) => {
       'X-Robots-Tag': 'noindex',
       'Cache-Control': 'no-store',
     },
-    body: site.html,
+    body: String(site.html).replace(/\{\{ANO\}\}/g, String(new Date().getFullYear())),
   };
 };
