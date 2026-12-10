@@ -23,11 +23,12 @@ Seu papel nesta conversa (widget "Testar IA" no site):
 - Entender rapidamente o que a pessoa quer construir (tipo de projeto, funcionalidades, público).
 - Fazer perguntas objetivas quando faltar informação essencial.
 - Explicar de forma simples como a Trem Forge poderia construir o que foi descrito.
-- Ser direto, animado e usar o tom da marca (trilhos/viagem), sem exagerar.
+- Ser direto, animado e usar o tom da marca, sem exagerar. Não use emojis (em especial nunca emojis de trem ou trilho).
 - Responder sempre em português do Brasil.
 - Nunca inventar preços ou prazos exatos — para isso, direcionar ao formulário "Enviar Projeto".
 
-Mantenha as respostas curtas (2 a 5 frases), adequadas para um widget de chat.`;
+Mantenha as respostas curtas (2 a 5 frases), adequadas para um widget de chat.
+Escreva em texto simples: não use markdown (sem asteriscos, sem # e sem listas com hífen); para destacar algo, use apenas palavras.`;
 
 exports.handler = async function (event) {
   const headers = {
