@@ -257,7 +257,7 @@
   .node{flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:var(--bg); border:2px solid var(--line);
     display:flex; align-items:center; justify-content:center; z-index:2; font-size:15px;}
   .stop.done .node{border-color:var(--primary); color:var(--primary-light);}
-  .stop.active .node{border-color:var(--amber); box-shadow:0 0 0 4px rgba(245,158,11,0.14); color:var(--amber);}
+  .stop.active .node{background:transparent; border-color:transparent; box-shadow:none; color:var(--amber);}
   .stop-body{padding-top:4px;}
   .stop-tag{font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-faint); display:block; margin-bottom:3px;}
   .stop.done .stop-tag{color:var(--primary); text-shadow:0 0 12px rgba(255,90,31,0.5);}
@@ -666,7 +666,7 @@
     <div id="chatWidget" style="max-width:720px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden;">
       <div id="chatMessages" style="max-height:420px; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:14px;">
         <div class="chat-msg chat-msg-ai">
-          <div class="chat-avatar"><img src="/images/aureola.webp?v=2" alt="" class="tf-aureola" width="28" height="28"></div>
+          <div class="chat-avatar"><img src="/images/aureola.webp?v=3" alt="" class="tf-aureola" width="28" height="28"></div>
           <div class="chat-bubble" data-i18n="chat_demo.greeting">Oi! Conte sua ideia — um app, um site, um sistema — e eu te ajudo a esboçar o plano de projeto.</div>
         </div>
       </div>
@@ -685,7 +685,6 @@
     .tf-aureola{width:100%;height:100%;object-fit:contain;display:block;padding:2px;}
     .tf-spin{animation:tfspin 2.4s linear infinite;}
     @keyframes tfspin{to{transform:rotate(360deg)}}
-    @media (prefers-reduced-motion:reduce){.tf-spin{animation:none}}
     .chat-avatar{width:28px; height:28px; border-radius:8px; background:transparent; border:0; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;}
     .chat-bubble{max-width:78%; padding:11px 14px; border-radius:12px; font-size:14px; line-height:1.6; white-space:pre-wrap; background:var(--bg); border:1px solid var(--line); color:var(--text);}
     .chat-msg-user .chat-bubble{background:var(--primary-grad); border-color:var(--primary); color:#fff; border-bottom-right-radius:4px;}
@@ -723,7 +722,7 @@
           </div>
         </div>
         <div class="stop active">
-          <div class="node"><img src="/images/aureola.webp?v=2" alt="" class="tf-aureola tf-spin" width="28" height="28"></div>
+          <div class="node"><img src="/images/aureola.webp?v=3" alt="" class="tf-aureola tf-spin" width="28" height="28"></div>
           <div class="stop-body">
             <span class="stop-tag" data-i18n="trilho.s3_tag">Estação 3 · em andamento</span>
             <div class="stop-title" data-i18n="trilho.s3_title">Arquitetura do Sistema</div>
@@ -1756,7 +1755,7 @@
     var row = document.createElement('div');
     row.className = 'chat-msg ' + (role === 'user' ? 'chat-msg-user' : 'chat-msg-ai');
     row.innerHTML =
-      '<div class="chat-avatar">' + (role === 'user' ? '🙂' : '<img src="/images/aureola.webp?v=2" alt="" class="tf-aureola" width="28" height="28">') + '</div>' +
+      '<div class="chat-avatar">' + (role === 'user' ? '🙂' : '<img src="/images/aureola.webp?v=3" alt="" class="tf-aureola" width="28" height="28">') + '</div>' +
       '<div class="chat-bubble">' + escapeHtml(text) + '</div>';
     chatMessages.appendChild(row);
     chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -1767,7 +1766,7 @@
     row.className = 'chat-msg chat-msg-ai';
     row.id = 'chatTypingRow';
     row.innerHTML =
-      '<div class="chat-avatar"><img src="/images/aureola.webp?v=2" alt="" class="tf-aureola tf-spin" width="28" height="28"></div>' +
+      '<div class="chat-avatar"><img src="/images/aureola.webp?v=3" alt="" class="tf-aureola tf-spin" width="28" height="28"></div>' +
       '<div class="chat-bubble chat-typing"><span></span><span></span><span></span></div>';
     chatMessages.appendChild(row);
     chatMessages.scrollTop = chatMessages.scrollHeight;
