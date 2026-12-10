@@ -662,10 +662,12 @@
     var planKey = user.plan;
     var cfg = planKey ? planConfig()[planKey] : null;
 
+    if (user.planStatus === 'canceled') { cfg = null; }
     document.getElementById('planName').textContent = cfg ? cfg.label : T('painel.plan.free_name','Free');
     var tag = document.getElementById('planStatusTag');
     var statusLabels = planStatusLabels();
-    if (cfg && user.planStatus && statusLabels[user.planStatus]) {
+    // Assinatura já cancelada (sem acesso restante) é mostrada como plano grátis.
+    if (cfg && user.planStatus && user.planStatus !== 'canceled' && statusLabels[user.planStatus]) {
       var st = statusLabels[user.planStatus];
       tag.style.display = '';
       tag.textContent = st.label;
