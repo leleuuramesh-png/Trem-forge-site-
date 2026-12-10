@@ -1793,7 +1793,16 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: chatHistory })
       });
-      var data = await res.json();
+      // Lê como texto primeiro: se o servidor devolver HTML (erro de infraestrutura),
+      // mostra uma mensagem amigável em vez do erro técnico de JSON.
+      var raw = await res.text();
+      var data = {};
+      try { data = JSON.parse(raw); } catch (parseErr) {
+        removeTyping();
+        var t = (raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
+        console.error('chat: resposta não-JSON', res.status, raw.slice(0, 300));
+        throw new Error('Não foi possível falar com a IA agora (código ' + res.status + (t ? ' — ' + t.trim().slice(0, 60) : '') + '). Tente novamente em instantes.');
+      }
       removeTyping();
 
       if (!res.ok) throw new Error(data.error || window.TremForgeI18n.t('chat_demo.erro_consulta', 'Erro ao consultar a IA'));
