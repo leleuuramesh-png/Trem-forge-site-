@@ -170,7 +170,7 @@ exports.handler = async (event) => {
     return json(502, { error: 'Não foi possível gerar agora. Seus créditos foram devolvidos. Tente novamente.' });
   }
 
-  const html = S.sanitizeHtml(S.extractHtml(result.text));
+  const html = S.enforceContacts(S.sanitizeHtml(S.extractHtml(result.text)), site.briefing);
   const problem = result.truncated ? 'O site ficou grande demais para uma página. Simplifique o pedido.' : S.validateHtml(html);
   if (problem) {
     await refund();
