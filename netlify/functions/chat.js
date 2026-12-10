@@ -119,7 +119,10 @@ exports.handler = async function (event) {
       return {
         statusCode: 502,
         headers,
-        body: JSON.stringify({ error: 'Não foi possível falar com a IA agora. Tente novamente.' }),
+        body: JSON.stringify({
+          error: 'Não foi possível falar com a IA agora. Tente novamente.',
+          detail: `${response.status} ${(data && data.error && data.error.type) || ''}`.trim(),
+        }),
       };
     }
 

@@ -124,8 +124,12 @@ function buildResponse(result) {
     responseHeaders.append('Set-Cookie', cookie);
   }
 
+  // O Cloudflare troca respostas 502/504 do site por uma página HTML própria, o que
+  // esconde a mensagem JSON das functions. Usa 424 (Failed Dependency) no lugar.
+  const status = result.statusCode === 502 || result.statusCode === 504 ? 424 : result.statusCode;
+
   return new Response(result.body ?? '', {
-    status: result.statusCode,
+    status,
     headers: responseHeaders,
   });
 }
