@@ -3,7 +3,7 @@
 // navegação (HTML), com fallback offline. Não intercepta chamadas para
 // /.netlify/functions/* (API/login/pagamentos sempre precisam de rede real).
 
-const VERSION = "tf-v6";
+const VERSION = "tf-v7";
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGES_CACHE = `${VERSION}-pages`;
 
