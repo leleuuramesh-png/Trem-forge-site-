@@ -1799,7 +1799,9 @@
       var data = {};
       try { data = JSON.parse(raw); } catch (parseErr) {
         removeTyping();
-        throw new Error('Não foi possível falar com a IA agora. Tente novamente em instantes.');
+        var t = (raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
+        console.error('chat: resposta não-JSON', res.status, raw.slice(0, 300));
+        throw new Error('Não foi possível falar com a IA agora (código ' + res.status + (t ? ' — ' + t.trim().slice(0, 60) : '') + '). Tente novamente em instantes.');
       }
       removeTyping();
 
