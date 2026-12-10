@@ -21,7 +21,7 @@ const S = require('./_lib/sites');
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
-const MAX_TOKENS = 6000;
+const MAX_TOKENS = 8000;
 
 const SYSTEM_PROMPT = `Você cria sites de UMA página para pequenos negócios brasileiros.
 
@@ -31,6 +31,7 @@ Regras de saída:
 - Pode usar fontes do Google Fonts via <link>. Não use imagens externas: use gradientes, emojis e SVG inline.
 - Português do Brasil, <html lang="pt-BR">, <meta name="viewport">, título e meta description.
 - Visual moderno, limpo e responsivo (mobile primeiro), com bom contraste e cores coerentes com o estilo pedido.
+- TAMANHO: seja compacto. O arquivo inteiro deve caber em cerca de 5000 tokens: CSS enxuto (use variáveis CSS e classes reutilizáveis, sem repetir estilos), sem comentários, no máximo 6 blocos de conteúdo, textos curtos, no máximo 6 cartões em uma seção, SVG inline só se muito simples. Termine SEMPRE com </html>.
 - Estrutura típica: topo com nome, seção principal (promessa clara), o que a pessoa oferece, como funciona ou diferenciais, contato e rodapé.
 - Botão de WhatsApp como link https://wa.me/55DDDNUMERO (só dígitos) apenas se um número foi informado; e-mail como mailto: apenas se informado; Instagram como link apenas se informado.
 
