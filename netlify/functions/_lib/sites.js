@@ -76,9 +76,34 @@ function clean(value, max) {
   return String(value == null ? '' : value).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 }
 
+// Garante que os contatos do site sejam SÓ os do briefing: a IA às vezes
+// troca/inventa telefone ou e-mail. Corrige links wa.me, tel: e mailto:.
+function enforceContacts(html, briefing) {
+  const b = briefing || {};
+  const digits = String(b.whatsapp || '').replace(/\D/g, '');
+  const wa = digits ? (digits.startsWith('55') && digits.length >= 12 ? digits : '55' + digits) : '';
+  const email = String(b.email || '').trim();
+  let out = String(html || '');
+  out = out.replace(/https?:\/\/(?:api\.)?wa\.me\/(\d+)(\?[^"'\s]*)?/gi, (m, num, q) => {
+    if (!wa) return '#';
+    return num === wa || num === digits ? m : 'https://wa.me/' + wa + (q || '');
+  });
+  out = out.replace(/(["'])tel:([^"']*)\1/gi, (m, q, num) => {
+    const d = num.replace(/\D/g, '');
+    if (!digits) return q + '#' + q;
+    return d === digits || d === wa ? m : q + 'tel:+' + wa + q;
+  });
+  out = out.replace(/mailto:([^"'?\s<>]*)/gi, (m, addr) => {
+    if (!email) return '#';
+    return addr.toLowerCase() === email.toLowerCase() ? m : 'mailto:' + email;
+  });
+  return out;
+}
+
 module.exports = {
   COST_GENERATE,
   COST_EDIT,
+  enforceContacts,
   MAX_SITES_PER_USER,
   MAX_ACTIONS_PER_DAY,
   sitesStore,
