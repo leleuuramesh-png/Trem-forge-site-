@@ -182,7 +182,7 @@
 
   .mobile-menu{display:flex; flex-direction:column; max-height:0; overflow:hidden; background:rgba(13,7,4,0.97);
     border-bottom:1px solid var(--line); transition:max-height .25s ease;}
-  .mobile-menu.open{max-height:420px;}
+  .mobile-menu.open{max-height:calc(100vh - 72px); max-height:calc(100dvh - 72px); overflow-y:auto; -webkit-overflow-scrolling:touch;}
   .mobile-menu a{display:block; padding:14px 24px; font-size:15px; color:var(--text-mute); border-top:1px solid var(--line);}
   .mobile-menu a:first-child{border-top:none;}
   .mobile-menu a:hover{color:var(--text); background:rgba(255,255,255,0.03);}
