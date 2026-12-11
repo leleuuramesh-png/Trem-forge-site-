@@ -147,11 +147,11 @@
     "t12": "🎮 Spiel"
   },
   "empresa": {
-    "badge": "⚡ Exklusiv bei Trem Forge",
+    "badge": "⚡ Auf Bestellung",
     "title": "Business-Modus",
-    "desc": "Wir erstellen nicht nur eine Website. Beschreiben Sie Ihr Unternehmen, und Trem Forge baut das gesamte digitale Ökosystem — auf einmal.",
+    "desc": "Brauchen Sie mehr als eine Website? Beschreiben Sie Ihr Unternehmen und wir senden ein maßgeschneidertes Angebot.",
     "input_example": "\"Ich möchte eine Zahnarztpraxis eröffnen\"",
-    "input_arrow": "→ komplettes Ökosystem",
+    "input_arrow": "→ maßgeschneidertes Angebot",
     "i1": "Firmenwebsite",
     "i2": "Internes System",
     "i3": "App",
@@ -164,7 +164,8 @@
     "i10": "Kundenbereich",
     "i11": "Landingpages",
     "i12": "Integrationen",
-    "foot_html": "Sie beschreiben das <strong>Unternehmen</strong>. Trem Forge liefert das <strong>Ökosystem</strong> — nicht nur eine Website."
+    "foot_html": "Sie beschreiben das <strong>Unternehmen</strong>. Wir prüfen, was sinnvoll ist, und senden ein <strong>maßgeschneidertes Angebot</strong>. Jedes Projekt wird vor dem Start vereinbart.",
+    "cta": "Angebot anfragen →"
   },
   "planos": {
     "eyebrow": "Preise",
@@ -353,10 +354,10 @@
     "lvl6_i18": "Support-Forum unter Nutzern"
   },
   "recursos": {
-    "eyebrow": "Alles an einem Ort",
-    "title": "Vom Design bis zur Monetarisierung",
-    "subtitle": "Eine vollständige End-to-End-Plattform — ohne sie verlassen zu müssen.",
-    "stats": "144 Funktionen · 13 Kategorien",
+    "eyebrow": "Produktüberblick",
+    "title": "Woran wir bauen",
+    "subtitle": "Einige dieser Funktionen sind bereits verfügbar, andere noch in Entwicklung. Den Status sehen Sie in der Roadmap unten.",
+    "stats": "13 Kategorien · ständig in Entwicklung",
     "search_placeholder": "Eine Funktion suchen...",
     "cat1_title": "Design",
     "cat1_i1": "Hero mit 3D-Animationen",

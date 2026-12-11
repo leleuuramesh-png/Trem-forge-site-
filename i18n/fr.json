@@ -147,11 +147,11 @@
     "t12": "🎮 Jeu"
   },
   "empresa": {
-    "badge": "⚡ Exclusivité Trem Forge",
+    "badge": "⚡ Sur mesure",
     "title": "Mode Entreprise",
-    "desc": "Nous ne générons pas seulement un site. Décrivez votre entreprise et Trem Forge construit tout l'écosystème numérique — d'un coup.",
+    "desc": "Besoin de plus qu'un site ? Décrivez votre activité et nous vous envoyons une proposition sur mesure.",
     "input_example": "\"Je veux ouvrir un cabinet dentaire\"",
-    "input_arrow": "→ écosystème complet",
+    "input_arrow": "→ proposition sur mesure",
     "i1": "Site institutionnel",
     "i2": "Système interne",
     "i3": "Application",
@@ -164,7 +164,8 @@
     "i10": "Espace client",
     "i11": "Landing pages",
     "i12": "Intégrations",
-    "foot_html": "Vous décrivez l'<strong>entreprise</strong>. Trem Forge livre l'<strong>écosystème</strong> — pas seulement un site."
+    "foot_html": "Vous décrivez l'<strong>activité</strong>. Nous évaluons ce qui a du sens et envoyons une <strong>proposition sur mesure</strong>. Chaque projet est convenu avant de commencer.",
+    "cta": "Demander une proposition →"
   },
   "planos": {
     "eyebrow": "Tarifs",
@@ -353,10 +354,10 @@
     "lvl6_i18": "Forum d'entraide entre utilisateurs"
   },
   "recursos": {
-    "eyebrow": "Tout au même endroit",
-    "title": "Du design à la monétisation",
-    "subtitle": "Une plateforme complète de bout en bout — sans jamais la quitter.",
-    "stats": "144 fonctionnalités · 13 catégories",
+    "eyebrow": "Aperçu du produit",
+    "title": "Ce que nous construisons",
+    "subtitle": "Certaines de ces fonctionnalités sont déjà disponibles, d'autres sont en développement. Suivez l'état dans la feuille de route ci-dessous.",
+    "stats": "13 catégories · en constante évolution",
     "search_placeholder": "Rechercher une fonctionnalité...",
     "cat1_title": "Design",
     "cat1_i1": "Hero avec animations 3D",

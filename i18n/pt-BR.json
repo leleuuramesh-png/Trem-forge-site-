@@ -147,11 +147,11 @@
     "t12": "🎮 Jogo"
   },
   "empresa": {
-    "badge": "⚡ Exclusivo Trem Forge",
+    "badge": "⚡ Sob encomenda",
     "title": "Modo Empresa",
-    "desc": "Não geramos só um site. Descreva o seu negócio e a Trem Forge constrói o ecossistema digital inteiro — de uma vez.",
+    "desc": "Precisa de mais que um site? Descreva o seu negócio e enviamos uma proposta sob medida para o que você precisa.",
     "input_example": "\"Quero abrir uma clínica odontológica\"",
-    "input_arrow": "→ ecossistema completo",
+    "input_arrow": "→ proposta sob medida",
     "i1": "Site institucional",
     "i2": "Sistema interno",
     "i3": "Aplicativo",
@@ -164,7 +164,8 @@
     "i10": "Área do cliente",
     "i11": "Landing pages",
     "i12": "Integrações",
-    "foot_html": "Você descreve a <strong>empresa</strong>. A Trem Forge entrega o <strong>ecossistema</strong> — não apenas um site."
+    "foot_html": "Você descreve a <strong>empresa</strong>. Nós avaliamos o que faz sentido e enviamos uma <strong>proposta sob medida</strong>. Cada projeto é combinado antes de começar.",
+    "cta": "Pedir proposta →"
   },
   "planos": {
     "eyebrow": "Planos",
@@ -353,10 +354,10 @@
     "lvl6_i18": "Fórum de suporte entre usuários"
   },
   "recursos": {
-    "eyebrow": "Tudo em um só lugar",
-    "title": "Do design à monetização",
-    "subtitle": "Uma plataforma completa de ponta a ponta — sem precisar sair dela.",
-    "stats": "144 recursos · 13 categorias",
+    "eyebrow": "Visão do produto",
+    "title": "O que estamos construindo",
+    "subtitle": "Parte destes recursos já está disponível e parte ainda está em desenvolvimento. Acompanhe o status no roteiro abaixo.",
+    "stats": "13 categorias · em constante evolução",
     "search_placeholder": "Buscar um recurso...",
     "cat1_title": "Design",
     "cat1_i1": "Hero com animações 3D",
