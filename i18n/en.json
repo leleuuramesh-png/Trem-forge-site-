@@ -147,11 +147,11 @@
     "t12": "🎮 Game"
   },
   "empresa": {
-    "badge": "⚡ Trem Forge Exclusive",
+    "badge": "⚡ Made to order",
     "title": "Business Mode",
-    "desc": "We don't just generate a website. Describe your business and Trem Forge builds the entire digital ecosystem — at once.",
+    "desc": "Need more than a website? Describe your business and we'll send a custom proposal for what you need.",
     "input_example": "\"I want to open a dental clinic\"",
-    "input_arrow": "→ complete ecosystem",
+    "input_arrow": "→ custom proposal",
     "i1": "Institutional site",
     "i2": "Internal system",
     "i3": "App",
@@ -164,7 +164,8 @@
     "i10": "Customer area",
     "i11": "Landing pages",
     "i12": "Integrations",
-    "foot_html": "You describe the <strong>business</strong>. Trem Forge delivers the <strong>ecosystem</strong> — not just a website."
+    "foot_html": "You describe the <strong>business</strong>. We review what makes sense and send a <strong>custom proposal</strong>. Every project is agreed before it starts.",
+    "cta": "Request a proposal →"
   },
   "planos": {
     "eyebrow": "Pricing",
@@ -353,10 +354,10 @@
     "lvl6_i18": "User support forum"
   },
   "recursos": {
-    "eyebrow": "Everything in one place",
-    "title": "From design to monetization",
-    "subtitle": "A complete end-to-end platform — no need to leave it.",
-    "stats": "144 features · 13 categories",
+    "eyebrow": "Product overview",
+    "title": "What we're building",
+    "subtitle": "Some of these features are already available and others are still in development. Follow the status in the roadmap below.",
+    "stats": "13 categories · constantly evolving",
     "search_placeholder": "Search a feature...",
     "cat1_title": "Design",
     "cat1_i1": "3D-animated hero section",

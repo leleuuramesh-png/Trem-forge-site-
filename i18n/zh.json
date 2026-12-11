@@ -147,11 +147,11 @@
     "t12": "🎮 游戏"
   },
   "empresa": {
-    "badge": "⚡ Trem Forge 独享功能",
+    "badge": "⚡ 按需定制",
     "title": "企业模式",
-    "desc": "我们生成的不只是一个网站。描述您的业务，Trem Forge 会一次性构建整个数字生态系统。",
+    "desc": "需要的不只是一个网站？描述您的业务，我们将发送量身定制的方案。",
     "input_example": "\"我想开一家牙科诊所\"",
-    "input_arrow": "→ 完整生态系统",
+    "input_arrow": "→ 定制方案",
     "i1": "企业官网",
     "i2": "内部系统",
     "i3": "应用",
@@ -164,7 +164,8 @@
     "i10": "客户中心",
     "i11": "落地页",
     "i12": "第三方集成",
-    "foot_html": "您描述<strong>业务</strong>，Trem Forge 交付<strong>生态系统</strong>——而不只是一个网站。"
+    "foot_html": "您描述<strong>业务</strong>，我们评估后发送<strong>定制方案</strong>。每个项目在开始前都会先确认。",
+    "cta": "申请方案 →"
   },
   "planos": {
     "eyebrow": "价格方案",
@@ -353,10 +354,10 @@
     "lvl6_i18": "用户互助支持论坛"
   },
   "recursos": {
-    "eyebrow": "一站式解决方案",
-    "title": "从设计到变现",
-    "subtitle": "一个完整的端到端平台——无需离开它。",
-    "stats": "144 项功能 · 13 个分类",
+    "eyebrow": "产品概览",
+    "title": "我们正在构建的内容",
+    "subtitle": "其中部分功能已可使用，其余仍在开发中。请在下方路线图查看进度。",
+    "stats": "13 个类别 · 持续演进",
     "search_placeholder": "搜索功能...",
     "cat1_title": "设计",
     "cat1_i1": "带 3D 动画的 Hero 区块",
