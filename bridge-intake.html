@@ -11,6 +11,8 @@
 main{max-width:1080px;margin:auto;padding:36px 20px 80px}h1{font-size:25px;margin:0 0 8px}.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
 input,button{font:inherit;border-radius:9px;padding:11px 13px}input{background:#0b0806;color:var(--text);border:1px solid var(--line);width:min(100%,360px)}button{border:0;background:var(--accent);color:#1a0d06;font-weight:700;cursor:pointer}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.record{border-top:1px solid var(--line);padding:16px 0}.record:first-child{border:0}.pill{display:inline-block;border:1px solid var(--line);padding:4px 8px;border-radius:20px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.error{color:#fca5a5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0806;padding:12px;border-radius:8px;color:#ddd;font-size:12px}details{margin-top:10px}small{color:var(--muted)}
+select,textarea{font:inherit;border-radius:9px;padding:10px 12px;background:#0b0806;color:var(--text);border:1px solid var(--line);width:100%}
+textarea{min-height:90px;resize:vertical}.field{display:grid;gap:6px;min-width:150px;flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.secondary{background:#34251c;color:var(--text);border:1px solid var(--line)}.record h3{margin:8px 0}.record form{margin-top:14px;padding:14px;background:#100a06;border:1px solid var(--line);border-radius:10px}.history{margin-top:12px;padding-left:18px}.history li{margin:8px 0;color:var(--muted)}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
 </style>
 </head>
 <body><main>
@@ -25,8 +27,75 @@ input,button{font:inherit;border-radius:9px;padding:11px 13px}input{background:#
 </main>
 <script>
 const password=document.getElementById('password'),message=document.getElementById('message'),records=document.getElementById('records'),summary=document.getElementById('summary'),button=document.getElementById('load');
+let cachedRecords=[];
+const STATUS_LABELS={received:'Recebida',in_review:'Em análise',awaiting_info:'Aguardando informações',approved:'Aprovada',in_progress:'Em desenvolvimento',completed:'Concluída',rejected:'Recusada'};
+const PRIORITY_LABELS={low:'Baixa',normal:'Normal',high:'Alta',urgent:'Urgente'};
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function date(v){const d=new Date(v);return Number.isNaN(d.getTime())?'Data indisponível':d.toLocaleString('pt-BR')}
+function option(select,value,label){const o=el('option','',label);o.value=value;select.append(o)}
+function render(){
+  records.replaceChildren();
+  const heading=el('h2','','Demandas comerciais');
+  records.append(heading);
+  const filters=el('div','filters');
+  const statusFilter=el('select'),priorityFilter=el('select'),assigneeFilter=el('select'),search=el('input');
+  option(statusFilter,'','Todos os status');Object.entries(STATUS_LABELS).forEach(([v,l])=>option(statusFilter,v,l));
+  option(priorityFilter,'','Todas as prioridades');Object.entries(PRIORITY_LABELS).forEach(([v,l])=>option(priorityFilter,v,l));
+  const assignees=[...new Set(cachedRecords.map(x=>x.assignee).filter(Boolean))].sort();
+  option(assigneeFilter,'','Todos os responsáveis');assignees.forEach(v=>option(assigneeFilter,v,v));
+  search.placeholder='Buscar empresa, projeto ou referência';
+  filters.append(statusFilter,priorityFilter,assigneeFilter,search);records.append(filters);
+  const list=el('div');
+  function paint(){
+    list.replaceChildren();
+    const q=search.value.trim().toLowerCase();
+    const filtered=cachedRecords.filter(item=>
+      (!statusFilter.value||item.status===statusFilter.value)&&
+      (!priorityFilter.value||item.priority===priorityFilter.value)&&
+      (!assigneeFilter.value||item.assignee===assigneeFilter.value)&&
+      (!q||[item.project?.title,item.project?.company?.name,item.reference].some(v=>String(v||'').toLowerCase().includes(q)))
+    );
+    if(!filtered.length){list.append(el('p','muted','Nenhuma demanda corresponde aos filtros.'));return}
+    filtered.forEach(item=>{
+      const article=el('article','record');
+      const top=el('div','row');
+      top.append(el('strong','',item.project?.title||'Projeto sem título'),el('span','pill',STATUS_LABELS[item.status]||item.status||'Sem status'),el('span','pill',PRIORITY_LABELS[item.priority]||'Normal'));
+      article.append(top,el('h3','',item.project?.company?.name||'Empresa não informada'),el('small','', 'Recebida em '+date(item.receivedAt)),el('p','', 'Referência: '+(item.reference||'')),el('p','muted','Responsável: '+(item.assignee||'Não atribuído')));
+      const details=el('details'),summaryText=el('summary','', 'Ver briefing comercial'),pre=el('pre','',JSON.stringify({empresa:item.project?.company,requisitos:item.project?.requirements,resumo:item.project?.summary,origem:item.source},null,2));
+      details.append(summaryText,pre);article.append(details);
+      const form=el('form');
+      const grid=el('div','filters');
+      const statusField=el('label','field','Status'),status=el('select');Object.entries(STATUS_LABELS).forEach(([v,l])=>option(status,v,l));status.value=STATUS_LABELS[item.status]?item.status:'received';statusField.append(status);
+      const priorityField=el('label','field','Prioridade'),priority=el('select');Object.entries(PRIORITY_LABELS).forEach(([v,l])=>option(priority,v,l));priority.value=PRIORITY_LABELS[item.priority]?item.priority:'normal';priorityField.append(priority);
+      const assigneeField=el('label','field','Responsável'),assignee=el('input');assignee.maxLength=120;assignee.placeholder='Nome do responsável';assignee.value=item.assignee||'';assigneeField.append(assignee);
+      const notesField=el('label','field','Observações internas'),notes=el('textarea');notes.maxLength=3000;notes.placeholder='Anotações internas da equipe (não serão enviadas ao Prospector Bridge)';notes.value=item.internalNotes||'';notesField.append(notes);
+      grid.append(statusField,priorityField,assigneeField);form.append(grid,notesField);
+      const actions=el('div','actions'),save=el('button','','Salvar alterações');save.type='submit';actions.append(save);form.append(actions);
+      form.addEventListener('submit',async event=>{
+        event.preventDefault();save.disabled=true;save.textContent='Salvando…';
+        try{
+          const response=await fetch('/api/bridge-intake-manage',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':password.value.trim()},body:JSON.stringify({reference:item.reference,status:status.value,priority:priority.value,assignee:assignee.value,internalNotes:notes.value}),cache:'no-store'});
+          const result=await response.json().catch(()=>({}));
+          if(!response.ok)throw new Error(result.error||'Não foi possível salvar.');
+          const index=cachedRecords.findIndex(x=>x.reference===item.reference);
+          if(index>=0)cachedRecords[index]=result.record;
+          message.textContent='Demanda atualizada com sucesso.';message.className='muted';render();
+        }catch(error){message.textContent=error.message;message.className='error';save.disabled=false;save.textContent='Salvar alterações'}
+      });
+      article.append(form);
+      if(Array.isArray(item.history)&&item.history.length){
+        const historyDetails=el('details'),historyTitle=el('summary','','Histórico de alterações ('+item.history.length+')'),history=el('ol','history');
+        item.history.forEach(entry=>{
+          const changes=Object.entries(entry.changes||{}).map(([key,value])=>key+': '+(value.from||'—')+' → '+(value.to||'—')).join('; ');
+          history.append(el('li','',date(entry.at)+' — '+(changes||'Atualização registrada')));
+        });
+        historyDetails.append(historyTitle,history);article.append(historyDetails);
+      }
+      list.append(article);
+    });
+  }
+  [statusFilter,priorityFilter,assigneeFilter].forEach(x=>x.addEventListener('change',paint));search.addEventListener('input',paint);paint();records.append(list);
+}
 async function load(){
   const secret=password.value.trim();if(!secret){message.textContent='Informe a senha.';message.className='error';return}
   button.disabled=true;message.className='muted';message.textContent='Carregando…';records.hidden=true;summary.hidden=true;
@@ -34,22 +103,12 @@ async function load(){
     const response=await fetch('/api/bridge-intake-list',{headers:{'x-admin-password':secret},cache:'no-store'});
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.error||'Não foi possível acessar.');
-    const items=Array.isArray(data.records)?data.records:[];
-    summary.replaceChildren();records.replaceChildren();
-    const total=el('article','card');total.append(el('small','', 'TOTAL DE DEMANDAS'),el('h2','',String(items.length)));summary.append(total);
-    const received=el('article','card');received.append(el('small','', 'RECEBIDAS'),el('h2','',String(items.filter(x=>x.status==='received').length)));summary.append(received);
-    summary.hidden=false;records.hidden=false;
-    records.append(el('h2','', 'Demandas recebidas'));
-    if(!items.length)records.append(el('p','muted','Nenhuma demanda recebida ainda.'));
-    for(const item of items){
-      const article=el('article','record'),top=el('div','row');
-      top.append(el('strong','',item.project?.title||'Projeto sem título'),el('span','pill',item.status||'sem status'));
-      article.append(top,el('p','muted',item.project?.company?.name||'Empresa não informada'),el('small','', 'Recebido em '+date(item.receivedAt)));
-      article.append(el('p','', 'Referência: '+(item.reference||'')));
-      const details=el('details'),summaryText=el('summary','', 'Ver briefing recebido'),pre=el('pre','',JSON.stringify({empresa:item.project?.company,requisitos:item.project?.requirements,resumo:item.project?.summary,origem:item.source},null,2));
-      details.append(summaryText,pre);article.append(details);records.append(article);
-    }
-    message.textContent=items.length+' demanda(s) carregada(s).';message.className='muted';
+    cachedRecords=Array.isArray(data.records)?data.records:[];
+    summary.replaceChildren();
+    const stats=[['TOTAL',cachedRecords.length],['RECEBIDAS',cachedRecords.filter(x=>!x.status||x.status==='received').length],['EM ANÁLISE',cachedRecords.filter(x=>x.status==='in_review').length],['EM EXECUÇÃO',cachedRecords.filter(x=>x.status==='in_progress').length],['CONCLUÍDAS',cachedRecords.filter(x=>x.status==='completed').length]];
+    stats.forEach(([label,value])=>{const card=el('article','card');card.append(el('small','',label),el('h2','',String(value)));summary.append(card)});
+    summary.hidden=false;records.hidden=false;render();
+    message.textContent=cachedRecords.length+' demanda(s) carregada(s).';message.className='muted';
   }catch(error){message.textContent=error.message;message.className='error'}
   finally{button.disabled=false}
 }
