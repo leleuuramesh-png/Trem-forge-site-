@@ -10,5 +10,8 @@
   },
   "dependencies": {
     "stripe": "^17.4.0"
+  },
+  "scripts": {
+    "test": "node --test test/bridge-intake.test.js"
   }
 }
