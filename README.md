@@ -154,10 +154,12 @@ O endpoint `POST /api/bridge-intake` recebe briefings aprovados enviados pelo Pr
 - Validação de identificadores, campos, limites, e-mail, URL e payload (máximo 64 KB).
 - Resposta de aceitação: HTTP 202 com `accepted: true` e `reference`.
 - Reenvio com mesma chave e mesmo conteúdo devolve a referência existente; chave reutilizada com conteúdo diferente devolve HTTP 409.
-- Painel administrativo privado em `/bridge-intake.html`, protegido pela variável `ADMIN_PASSWORD`, para consultar demandas recebidas.
+- Painel administrativo privado em `/bridge-intake.html`, protegido pela variável `ADMIN_PASSWORD`, para consultar, filtrar e administrar demandas.
+- Gestão operacional via `POST /api/bridge-intake-manage`: status, prioridade, responsável, notas internas e histórico de alterações.
+- Status: `received`, `in_review`, `awaiting_info`, `approved`, `in_progress`, `completed` e `rejected`; prioridades: `low`, `normal`, `high` e `urgent`.
 
 ### Configuração
 
 Crie `BRIDGE_INTAKE_TOKEN` como Secret no Cloudflare Pages, com valor aleatório forte. Configure o mesmo valor em `TREM_FORGE_API_TOKEN` no ambiente de servidor do Prospector Bridge. Nunca use o token no navegador ou no repositório. O endpoint de destino no Bridge deve ser `https://tremforge.com.br/api/bridge-intake`.
 
-**Escopo atual:** o Bridge Intake registra e disponibiliza a demanda para triagem. Ele não cria automaticamente um site, não inicia geração por IA e não debita créditos. A idempotência atual usa leitura/gravação no KV; para garantias estritas sob concorrência simultânea, a próxima evolução deve mover a reserva da chave para armazenamento com operação atômica (por exemplo, Durable Objects ou D1 com índice único).
+**Escopo atual:** o Bridge Intake registra e disponibiliza a demanda para triagem e acompanhamento administrativo. Ele não cria automaticamente um site, não inicia geração por IA e não debita créditos. As notas internas e o histórico administrativo permanecem no Trem Forge e não são incluídos no payload comercial. A idempotência atual usa leitura/gravação no KV; para garantias estritas sob concorrência simultânea, a próxima evolução deve mover a reserva da chave para armazenamento com operação atômica (por exemplo, Durable Objects ou D1 com índice único).
