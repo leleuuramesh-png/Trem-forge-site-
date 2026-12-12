@@ -142,3 +142,22 @@ Os cards de `templates.html` são gerados a partir do array `PROJECTS`,
 definido dentro do `<script>` no final do arquivo. Edite os objetos ali para
 trocar os exemplos placeholder por projetos reais — os campos estão
 comentados no próprio array.
+
+
+## Bridge Intake — recebimento de briefings comerciais
+
+O endpoint `POST /api/bridge-intake` recebe briefings aprovados enviados pelo Prospector Bridge. A rota é registrada no adaptador Cloudflare Pages (`functions/api/[[route]].js`) e persiste os registros no Workers KV, no store `bridge_intakes`.
+
+- Autenticação serviço-a-serviço por `Authorization: Bearer <BRIDGE_INTAKE_TOKEN>`.
+- `Idempotency-Key` obrigatório, em SHA-256 hexadecimal.
+- Contrato aceito: `trem-forge.briefing`, versão `1.0`.
+- Validação de identificadores, campos, limites, e-mail, URL e payload (máximo 64 KB).
+- Resposta de aceitação: HTTP 202 com `accepted: true` e `reference`.
+- Reenvio com mesma chave e mesmo conteúdo devolve a referência existente; chave reutilizada com conteúdo diferente devolve HTTP 409.
+- Painel administrativo privado em `/bridge-intake.html`, protegido pela variável `ADMIN_PASSWORD`, para consultar demandas recebidas.
+
+### Configuração
+
+Crie `BRIDGE_INTAKE_TOKEN` como Secret no Cloudflare Pages, com valor aleatório forte. Configure o mesmo valor em `TREM_FORGE_API_TOKEN` no ambiente de servidor do Prospector Bridge. Nunca use o token no navegador ou no repositório. O endpoint de destino no Bridge deve ser `https://tremforge.com.br/api/bridge-intake`.
+
+**Escopo atual:** o Bridge Intake registra e disponibiliza a demanda para triagem. Ele não cria automaticamente um site, não inicia geração por IA e não debita créditos. A idempotência atual usa leitura/gravação no KV; para garantias estritas sob concorrência simultânea, a próxima evolução deve mover a reserva da chave para armazenamento com operação atômica (por exemplo, Durable Objects ou D1 com índice único).
