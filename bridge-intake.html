@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge Intake — Trem Forge</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:dark;--bg:#0d0704;--card:#170e08;--line:#392519;--text:#f3f4f6;--muted:#bcae9f;--accent:#ff7135;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 20px 80px}h1{font-size:25px;margin:0 0 8px}.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+input,button{font:inherit;border-radius:9px;padding:11px 13px}input{background:#0b0806;color:var(--text);border:1px solid var(--line);width:min(100%,360px)}button{border:0;background:var(--accent);color:#1a0d06;font-weight:700;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.record{border-top:1px solid var(--line);padding:16px 0}.record:first-child{border:0}.pill{display:inline-block;border:1px solid var(--line);padding:4px 8px;border-radius:20px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.error{color:#fca5a5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0806;padding:12px;border-radius:8px;color:#ddd;font-size:12px}details{margin-top:10px}small{color:var(--muted)}
+</style>
+</head>
+<body><main>
+<h1>Bridge Intake</h1>
+<p class="muted">Demandas comerciais recebidas do Prospector Bridge. Este painel é interno e não inicia a geração de sites.</p>
+<section class="card">
+  <div class="row"><input id="password" type="password" autocomplete="current-password" placeholder="Senha administrativa"><button id="load">Acessar demandas</button></div>
+  <p id="message" class="muted" role="status" aria-live="polite" style="margin-top:12px">Informe a senha administrativa para carregar os registros.</p>
+</section>
+<section id="summary" class="grid" hidden></section>
+<section id="records" class="card" hidden></section>
+</main>
+<script>
+const password=document.getElementById('password'),message=document.getElementById('message'),records=document.getElementById('records'),summary=document.getElementById('summary'),button=document.getElementById('load');
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function date(v){const d=new Date(v);return Number.isNaN(d.getTime())?'Data indisponível':d.toLocaleString('pt-BR')}
+async function load(){
+  const secret=password.value.trim();if(!secret){message.textContent='Informe a senha.';message.className='error';return}
+  button.disabled=true;message.className='muted';message.textContent='Carregando…';records.hidden=true;summary.hidden=true;
+  try{
+    const response=await fetch('/api/bridge-intake-list',{headers:{'x-admin-password':secret},cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'Não foi possível acessar.');
+    const items=Array.isArray(data.records)?data.records:[];
+    summary.replaceChildren();records.replaceChildren();
+    const total=el('article','card');total.append(el('small','', 'TOTAL DE DEMANDAS'),el('h2','',String(items.length)));summary.append(total);
+    const received=el('article','card');received.append(el('small','', 'RECEBIDAS'),el('h2','',String(items.filter(x=>x.status==='received').length)));summary.append(received);
+    summary.hidden=false;records.hidden=false;
+    records.append(el('h2','', 'Demandas recebidas'));
+    if(!items.length)records.append(el('p','muted','Nenhuma demanda recebida ainda.'));
+    for(const item of items){
+      const article=el('article','record'),top=el('div','row');
+      top.append(el('strong','',item.project?.title||'Projeto sem título'),el('span','pill',item.status||'sem status'));
+      article.append(top,el('p','muted',item.project?.company?.name||'Empresa não informada'),el('small','', 'Recebido em '+date(item.receivedAt)));
+      article.append(el('p','', 'Referência: '+(item.reference||'')));
+      const details=el('details'),summaryText=el('summary','', 'Ver briefing recebido'),pre=el('pre','',JSON.stringify({empresa:item.project?.company,requisitos:item.project?.requirements,resumo:item.project?.summary,origem:item.source},null,2));
+      details.append(summaryText,pre);article.append(details);records.append(article);
+    }
+    message.textContent=items.length+' demanda(s) carregada(s).';message.className='muted';
+  }catch(error){message.textContent=error.message;message.className='error'}
+  finally{button.disabled=false}
+}
+button.addEventListener('click',load);password.addEventListener('keydown',e=>{if(e.key==='Enter')load()});
+</script></body></html>
