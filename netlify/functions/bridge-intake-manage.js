@@ -22,8 +22,10 @@ exports.handler = async (event) => {
   const supplied = event.headers && (event.headers['x-admin-password'] || event.headers['X-Admin-Password']);
   if (!expected || !supplied || supplied !== expected) return json(401, { error: 'Não autorizado.' });
 
+  if (Buffer.byteLength(String(event.body || ''), 'utf8') > 16 * 1024) return json(413, { error: 'Payload excede o limite de 16 KB.' });
   let body;
   try { body = JSON.parse(event.body || '{}'); } catch (_) { return json(400, { error: 'JSON inválido.' }); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { error: 'Corpo da requisição inválido.' });
   const reference = clean(body.reference, 100);
   const status = clean(body.status, 40);
   const priority = clean(body.priority, 20);
