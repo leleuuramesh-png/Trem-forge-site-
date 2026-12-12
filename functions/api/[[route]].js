@@ -58,6 +58,7 @@ const HANDLERS = {
   'site-generate': () => require('../../netlify/functions/site-generate.js'),
   'site-list': () => require('../../netlify/functions/site-list.js'),
   'site-view': () => require('../../netlify/functions/site-view.js'),
+  'bridge-intake': () => require('../../netlify/functions/bridge-intake.js'),
 };
 
 function headersToObject(headers) {
