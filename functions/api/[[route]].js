@@ -60,6 +60,7 @@ const HANDLERS = {
   'site-view': () => require('../../netlify/functions/site-view.js'),
   'bridge-intake': () => require('../../netlify/functions/bridge-intake.js'),
   'bridge-intake-list': () => require('../../netlify/functions/bridge-intake-list.js'),
+  'bridge-intake-manage': () => require('../../netlify/functions/bridge-intake-manage.js'),
 };
 
 function headersToObject(headers) {
