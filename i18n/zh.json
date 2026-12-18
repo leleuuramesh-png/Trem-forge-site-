@@ -24,7 +24,8 @@
     "menu_aria": "打开菜单",
     "painel": "控制台",
     "busca_secao": "板块",
-    "busca_sem_resultado": "没有找到相关结果："
+    "busca_sem_resultado": "没有找到相关结果：",
+    "saiba_mais": "了解更多"
   },
   "hero": {
     "badge": "✨ 由人工智能构建",
@@ -1061,5 +1062,8 @@
       "toast_title": "欢迎回来",
       "toast_msg_template": "当前连续天数：{streak} 天。"
     }
+  },
+  "saiba_mais": {
+    "summary": "了解更多：工作方式、功能、路线图与企业模式"
   }
 }

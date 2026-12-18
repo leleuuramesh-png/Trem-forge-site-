@@ -24,7 +24,8 @@
     "menu_aria": "Abrir menu",
     "painel": "Painel",
     "busca_secao": "Seção",
-    "busca_sem_resultado": "Nenhum resultado para"
+    "busca_sem_resultado": "Nenhum resultado para",
+    "saiba_mais": "Saiba mais"
   },
   "hero": {
     "badge": "✨ Desenvolvimento acelerado por IA",
@@ -1063,5 +1064,8 @@
       "toast_title": "Bem-vindo de volta",
       "toast_msg_template": "Sequência atual: {streak} dia(s)."
     }
+  },
+  "saiba_mais": {
+    "summary": "Saiba mais: como funciona, recursos, roadmap e modo empresa"
   }
 }

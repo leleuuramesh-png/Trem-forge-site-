@@ -24,7 +24,8 @@
     "menu_aria": "Open menu",
     "painel": "Dashboard",
     "busca_secao": "Section",
-    "busca_sem_resultado": "No results for"
+    "busca_sem_resultado": "No results for",
+    "saiba_mais": "Learn more"
   },
   "hero": {
     "badge": "✨ Built with Artificial Intelligence",
@@ -1061,5 +1062,8 @@
       "toast_title": "Welcome back",
       "toast_msg_template": "Current streak: {streak} day(s)."
     }
+  },
+  "saiba_mais": {
+    "summary": "Learn more: how it works, features, roadmap and business mode"
   }
 }
