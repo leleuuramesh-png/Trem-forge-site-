@@ -24,7 +24,8 @@
     "menu_aria": "Ouvrir le menu",
     "painel": "Tableau de bord",
     "busca_secao": "Section",
-    "busca_sem_resultado": "Aucun résultat pour"
+    "busca_sem_resultado": "Aucun résultat pour",
+    "saiba_mais": "En savoir plus"
   },
   "hero": {
     "badge": "✨ Conçu avec l'Intelligence Artificielle",
@@ -1061,5 +1062,8 @@
       "toast_title": "Content de vous revoir",
       "toast_msg_template": "Série actuelle : {streak} jour(s)."
     }
+  },
+  "saiba_mais": {
+    "summary": "En savoir plus : fonctionnement, fonctionnalités, feuille de route et mode entreprise"
   }
 }

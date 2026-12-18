@@ -500,6 +500,11 @@
     .hero h1{font-size:52px;}
     .hero-ctas{flex-direction:row; justify-content:center;}
   }
+  .saiba-mais{margin:8px 0 28px; border:1px solid var(--line); border-radius:16px; background:var(--card);}
+  .saiba-mais>summary{cursor:pointer; list-style:none; padding:18px 22px; font-weight:700; color:var(--text); display:flex; justify-content:space-between; align-items:center; gap:12px;}
+  .saiba-mais>summary::-webkit-details-marker{display:none;}
+  .saiba-mais>summary::after{content:"+"; font-size:22px; line-height:1; color:var(--primary-light);}
+  .saiba-mais[open]>summary::after{content:"\2212";}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0P100C2622"></script>
@@ -544,11 +549,8 @@
     <div class="nav-links">
       <a href="#agentes" data-i18n="nav.agentes">Agentes</a>
       <a href="#ia-chat" data-i18n="nav.testar_ia">Testar IA</a>
-      <a href="#trilho" data-i18n="nav.como_funciona">Como funciona</a>
-      <a href="#recursos" data-i18n="nav.recursos">Recursos</a>
-      <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
-      <a href="#modo-empresa" data-i18n="nav.modo_empresa">Modo Empresa</a>
       <a href="#planos" data-i18n="nav.planos">Planos</a>
+      <a href="#saiba-mais" data-i18n="nav.saiba_mais">Saiba mais</a>
       <a href="/gerador.html" data-i18n="nav.criar_site">Criar meu site</a>
       <a href="/templates.html" data-i18n="nav.templates">Templates</a>
       <a href="#contato" data-i18n="nav.contato">Contato</a>
@@ -569,11 +571,8 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#agentes" data-i18n="nav.agentes">Agentes</a>
     <a href="#ia-chat" data-i18n="nav.testar_ia">Testar IA</a>
-    <a href="#trilho" data-i18n="nav.como_funciona">Como funciona</a>
-    <a href="#recursos" data-i18n="nav.recursos">Recursos</a>
-    <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
-    <a href="#modo-empresa" data-i18n="nav.modo_empresa">Modo Empresa</a>
     <a href="#planos" data-i18n="nav.planos">Planos</a>
+    <a href="#saiba-mais" data-i18n="nav.saiba_mais">Saiba mais</a>
     <a href="/gerador.html" data-i18n="nav.criar_site">Criar meu site</a>
     <a href="/templates.html" data-i18n="nav.templates">Templates</a>
     <a href="#contato" data-i18n="nav.contato">Contato</a>
@@ -698,6 +697,194 @@
     @keyframes chatPulse{0%,80%,100%{opacity:.25; transform:scale(.85);} 40%{opacity:1; transform:scale(1.15);}}
   </style>
 
+
+  <section id="planos">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="planos.eyebrow">Planos</div>
+      <h2 data-i18n="planos.title">Comece grátis. Evolua quando precisar.</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name" data-i18n="planos.free_name">Free</div>
+        <div class="plan-price" data-i18n="planos.free_price">R$ 0</div>
+        <div class="plan-desc" data-i18n="planos.free_desc">Perfeito para começar</div>
+        <ul class="plan-features">
+          <li data-i18n="planos.free_f1">Até 5 projetos no painel</li>
+          <li data-i18n="planos.free_f2">Chat de IA para tirar dúvidas</li>
+          <li data-i18n="planos.free_f3">Acompanhe o status de cada projeto</li>
+          <li data-i18n="planos.free_f4">Atendimento por WhatsApp</li>
+        </ul>
+        <a href="#embarcar" class="plan-btn" data-i18n="planos.free_btn">Começar grátis</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-tag" data-i18n="planos.pro_tag">Mais popular</div>
+        <div class="plan-name" data-i18n="planos.pro_name">Pro</div>
+        <div class="plan-price">R$ 49<span data-i18n="planos.pro_price_suffix">/mês</span></div>
+        <div class="plan-desc" data-i18n="planos.pro_desc">Para quem tem vários projetos</div>
+        <ul class="plan-features">
+          <li data-i18n="planos.pro_f1">Projetos ilimitados no painel</li>
+          <li data-i18n="planos.pro_f2">Tudo do plano Grátis</li>
+          <li data-i18n="planos.pro_f3">Atendimento prioritário por WhatsApp</li>
+          <li data-i18n="planos.pro_f4">Pedidos de orçamento com prioridade</li>
+          <li data-i18n="planos.pro_f5">Cancele quando quiser</li>
+        </ul>
+        <a href="#embarcar" class="plan-btn" data-plan="pro" data-i18n="planos.pro_btn">Assinar Pro</a>
+      </div>
+      <div hidden class="plan">
+        <div class="plan-name" data-i18n="planos.business_name">Business</div>
+        <div class="plan-price">R$ 199<span data-i18n="planos.business_price_suffix">/mês</span></div>
+        <div class="plan-desc" data-i18n="planos.business_desc">Para equipes</div>
+        <ul class="plan-features">
+          <li data-i18n="planos.business_f1">Tudo do Pro</li>
+          <li data-i18n="planos.business_f2">Colaboração em equipe</li>
+          <li data-i18n="planos.business_f3">Sincronização entre desktop e celular</li>
+          <li data-i18n="planos.business_f4">API pública</li>
+          <li data-i18n="planos.business_f5">Múltiplos ambientes</li>
+          <li data-i18n="planos.business_f6">Suporte 24/7</li>
+        </ul>
+        <a href="#embarcar" class="plan-btn" data-plan="business" data-i18n="planos.business_btn">Assinar Business</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name" data-i18n="planos.enterprise_name">Sob medida</div>
+        <div class="plan-price" data-i18n="planos.enterprise_price">Sob consulta</div>
+        <div class="plan-desc" data-i18n="planos.enterprise_desc">Seu site ou sistema, feito para você</div>
+        <ul class="plan-features">
+          <li data-i18n="planos.enterprise_f1">Descreva sua ideia e receba um orçamento</li>
+          <li data-i18n="planos.enterprise_f2">Prazo e valor combinados antes de começar</li>
+          <li data-i18n="planos.enterprise_f3">Pagamento por Pix ou Mercado Pago</li>
+          <li data-i18n="planos.enterprise_f4">Acompanhamento direto com a equipe</li>
+        </ul>
+        <a href="#embarcar" class="plan-btn" data-i18n="planos.enterprise_btn">Pedir orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="embarcar" class="lead-form-section">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="embarcar.eyebrow">Embarcar</div>
+      <h2 data-i18n="embarcar.title">Conte sua ideia. A gente coloca nos trilhos.</h2>
+      <p data-i18n="embarcar.subtitle">Preencha os dados do seu projeto e nossa equipe entra em contato com uma proposta.</p>
+    </div>
+
+    <form id="leadForm" class="lead-form" action="https://formspree.io/f/xgogvrwv" method="POST">
+      <input type="hidden" id="lf-plano" name="plano_interesse" value="Não informado">
+      <div class="lead-grid">
+        <div class="lead-field">
+          <label for="lf-nome" data-i18n="embarcar.label_nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="lf-nome" name="nome" data-i18n-placeholder="embarcar.ph_nome" placeholder="Seu nome" required autocomplete="name">
+        </div>
+        <div class="lead-field">
+          <label for="lf-email" data-i18n="embarcar.label_email">E-mail <span class="req">*</span></label>
+          <input type="email" id="lf-email" name="email" placeholder="voce@email.com" data-i18n-placeholder="embarcar.ph_email" required autocomplete="email">
+        </div>
+        <div class="lead-field">
+          <label for="lf-telefone" data-i18n="embarcar.label_telefone">Telefone / WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="lf-telefone" name="telefone" placeholder="(00) 00000-0000" required autocomplete="tel">
+        </div>
+        <div class="lead-field">
+          <label for="lf-empresa" data-i18n="embarcar.label_empresa">Empresa</label>
+          <input type="text" id="lf-empresa" name="empresa" data-i18n-placeholder="embarcar.ph_opcional" placeholder="Opcional" autocomplete="organization">
+        </div>
+        <div class="lead-field">
+          <label for="lf-tipo" data-i18n="embarcar.label_tipo">Tipo de projeto</label>
+          <select id="lf-tipo" name="tipo_projeto">
+            <option value="Site" data-i18n="embarcar.tipo_site">Site</option>
+            <option value="Aplicativo" data-i18n="embarcar.tipo_app">Aplicativo</option>
+            <option value="Sistema" data-i18n="embarcar.tipo_sistema">Sistema</option>
+            <option value="IA" data-i18n="embarcar.tipo_ia">IA</option>
+          </select>
+        </div>
+        <div class="lead-field">
+          <label for="lf-orcamento" data-i18n="embarcar.label_orcamento">Orçamento estimado</label>
+          <select id="lf-orcamento" name="orcamento">
+            <option value="Até R$ 5.000" data-i18n="embarcar.orc_1">Até R$ 5.000</option>
+            <option value="R$ 5.000 – R$ 15.000" data-i18n="embarcar.orc_2">R$ 5.000 – R$ 15.000</option>
+            <option value="R$ 15.000 – R$ 50.000" data-i18n="embarcar.orc_3">R$ 15.000 – R$ 50.000</option>
+            <option value="Acima de R$ 50.000" data-i18n="embarcar.orc_4">Acima de R$ 50.000</option>
+            <option value="Ainda não sei" data-i18n="embarcar.orc_5">Ainda não sei</option>
+          </select>
+        </div>
+        <div class="lead-field full">
+          <label for="lf-prazo" data-i18n="embarcar.label_prazo">Prazo desejado</label>
+          <select id="lf-prazo" name="prazo">
+            <option value="Urgente (até 2 semanas)" data-i18n="embarcar.prazo_1">Urgente (até 2 semanas)</option>
+            <option value="1 mês" data-i18n="embarcar.prazo_2">1 mês</option>
+            <option value="2–3 meses" data-i18n="embarcar.prazo_3">2–3 meses</option>
+            <option value="Sem prazo definido" data-i18n="embarcar.prazo_4">Sem prazo definido</option>
+          </select>
+        </div>
+        <div class="lead-field full">
+          <label for="lf-descricao" data-i18n="embarcar.label_descricao">Descrição do projeto <span class="req">*</span></label>
+          <textarea id="lf-descricao" name="descricao" data-i18n-placeholder="embarcar.ph_descricao" placeholder="Conte um pouco sobre o que você quer construir..." required></textarea>
+        </div>
+      </div>
+
+      <div class="portfolio-section">
+        <div class="portfolio-eyebrow" data-i18n="embarcar.portfolio_eyebrow">Portfólio</div>
+        <h4 data-i18n="embarcar.portfolio_title">📸 Podemos mostrar este projeto depois?</h4>
+        <p class="portfolio-lead" data-i18n="embarcar.portfolio_lead">A Trem Forge exibe alguns projetos concluídos como exemplo de qualidade. Isso é opcional e não afeta seu orçamento.</p>
+
+        <div class="portfolio-checklist">
+          <span data-i18n="embarcar.check_1">Nome do projeto</span>
+          <span data-i18n="embarcar.check_2">Descrição resumida</span>
+          <span data-i18n="embarcar.check_3">Capturas de tela (screenshots)</span>
+          <span data-i18n="embarcar.check_4">Recursos e tecnologias utilizadas</span>
+          <span data-i18n="embarcar.check_5">Link do projeto (quando autorizado)</span>
+          <span data-i18n="embarcar.check_6">Nome da empresa ou cliente (opcional)</span>
+        </div>
+
+        <div class="portfolio-consent">
+          <input type="checkbox" id="pf-permission" name="portfolio_permission" value="true">
+          <label for="pf-permission" data-i18n="embarcar.consent">Autorizo a Trem Forge a utilizar este projeto como exemplo em seu portfólio, site, redes sociais e materiais institucionais. Entendo que essa autorização pode ser revogada a qualquer momento por solicitação por escrito.</label>
+        </div>
+
+        <div class="portfolio-visibility" id="pf-visibility">
+          <label class="portfolio-opt">
+            <input type="radio" name="portfolio_visibility" value="public">
+            <span><span class="portfolio-opt-title" data-i18n="embarcar.vis_public_title">Público completo</span><span class="portfolio-opt-desc" data-i18n="embarcar.vis_public_desc"> — Pode mostrar nome, imagens e link.</span></span>
+          </label>
+          <label class="portfolio-opt">
+            <input type="radio" name="portfolio_visibility" value="anonymous">
+            <span><span class="portfolio-opt-title" data-i18n="embarcar.vis_anon_title">Anônimo</span><span class="portfolio-opt-desc" data-i18n="embarcar.vis_anon_desc"> — Pode mostrar apenas o projeto, sem identificar o cliente.</span></span>
+          </label>
+          <label class="portfolio-opt">
+            <input type="radio" name="portfolio_visibility" value="after_delivery">
+            <span><span class="portfolio-opt-title" data-i18n="embarcar.vis_after_title">Somente após a entrega</span><span class="portfolio-opt-desc" data-i18n="embarcar.vis_after_desc"> — Publicar apenas quando o projeto estiver finalizado.</span></span>
+          </label>
+        </div>
+
+        <div class="portfolio-extra" id="pf-extra">
+          <label for="pf-display-name" data-i18n="embarcar.extra_name_label">Nome que deseja exibir (opcional)</label>
+          <input type="text" id="pf-display-name" name="display_name" data-i18n-placeholder="embarcar.extra_name_ph" placeholder="Ex: nome da empresa, ou deixe em branco">
+
+          <label for="pf-message" data-i18n="embarcar.extra_message_label">Mensagem ou descrição que gostaria que acompanhasse o projeto (opcional)</label>
+          <textarea id="pf-message" name="portfolio_message"></textarea>
+
+          <label class="portfolio-opt portfolio-toggle-row">
+            <input type="checkbox" name="show_company_name" value="true">
+            <span class="portfolio-opt-title" data-i18n="embarcar.extra_show_company">Pode citar o nome da minha empresa/cliente</span>
+          </label>
+          <label class="portfolio-opt portfolio-toggle-row">
+            <input type="checkbox" name="show_project_link" value="true">
+            <span class="portfolio-opt-title" data-i18n="embarcar.extra_show_link">Pode incluir o link do projeto</span>
+          </label>
+        </div>
+
+        <input type="hidden" name="authorization_date" id="pf-authorization-date">
+        <input type="hidden" name="revoked" value="false">
+      </div>
+
+      <div class="lead-submit-row">
+        <button type="submit" class="lead-submit-btn" id="leadSubmitBtn" data-i18n="embarcar.submit_btn">Enviar Projeto</button>
+      </div>
+
+      <div id="leadStatus" class="lead-status" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+
+  <details id="saiba-mais" class="saiba-mais">
+    <summary data-i18n="saiba_mais.summary">Saiba mais: como funciona, recursos, roadmap e modo empresa</summary>
   <section id="trilho" style="position:relative; overflow:hidden;">
     <div class="section-head">
       <div class="eyebrow" data-i18n="trilho.eyebrow">Linha do tempo</div>
@@ -1341,190 +1528,7 @@
       </details>
     </div>
   </section>
-
-  <section id="planos">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="planos.eyebrow">Planos</div>
-      <h2 data-i18n="planos.title">Comece grátis. Evolua quando precisar.</h2>
-    </div>
-    <div class="pricing-grid">
-      <div class="plan">
-        <div class="plan-name" data-i18n="planos.free_name">Free</div>
-        <div class="plan-price" data-i18n="planos.free_price">R$ 0</div>
-        <div class="plan-desc" data-i18n="planos.free_desc">Perfeito para começar</div>
-        <ul class="plan-features">
-          <li data-i18n="planos.free_f1">Até 5 projetos no painel</li>
-          <li data-i18n="planos.free_f2">Chat de IA para tirar dúvidas</li>
-          <li data-i18n="planos.free_f3">Acompanhe o status de cada projeto</li>
-          <li data-i18n="planos.free_f4">Atendimento por WhatsApp</li>
-        </ul>
-        <a href="#embarcar" class="plan-btn" data-i18n="planos.free_btn">Começar grátis</a>
-      </div>
-      <div class="plan featured">
-        <div class="plan-tag" data-i18n="planos.pro_tag">Mais popular</div>
-        <div class="plan-name" data-i18n="planos.pro_name">Pro</div>
-        <div class="plan-price">R$ 49<span data-i18n="planos.pro_price_suffix">/mês</span></div>
-        <div class="plan-desc" data-i18n="planos.pro_desc">Para quem tem vários projetos</div>
-        <ul class="plan-features">
-          <li data-i18n="planos.pro_f1">Projetos ilimitados no painel</li>
-          <li data-i18n="planos.pro_f2">Tudo do plano Grátis</li>
-          <li data-i18n="planos.pro_f3">Atendimento prioritário por WhatsApp</li>
-          <li data-i18n="planos.pro_f4">Pedidos de orçamento com prioridade</li>
-          <li data-i18n="planos.pro_f5">Cancele quando quiser</li>
-        </ul>
-        <a href="#embarcar" class="plan-btn" data-plan="pro" data-i18n="planos.pro_btn">Assinar Pro</a>
-      </div>
-      <div hidden class="plan">
-        <div class="plan-name" data-i18n="planos.business_name">Business</div>
-        <div class="plan-price">R$ 199<span data-i18n="planos.business_price_suffix">/mês</span></div>
-        <div class="plan-desc" data-i18n="planos.business_desc">Para equipes</div>
-        <ul class="plan-features">
-          <li data-i18n="planos.business_f1">Tudo do Pro</li>
-          <li data-i18n="planos.business_f2">Colaboração em equipe</li>
-          <li data-i18n="planos.business_f3">Sincronização entre desktop e celular</li>
-          <li data-i18n="planos.business_f4">API pública</li>
-          <li data-i18n="planos.business_f5">Múltiplos ambientes</li>
-          <li data-i18n="planos.business_f6">Suporte 24/7</li>
-        </ul>
-        <a href="#embarcar" class="plan-btn" data-plan="business" data-i18n="planos.business_btn">Assinar Business</a>
-      </div>
-      <div class="plan">
-        <div class="plan-name" data-i18n="planos.enterprise_name">Sob medida</div>
-        <div class="plan-price" data-i18n="planos.enterprise_price">Sob consulta</div>
-        <div class="plan-desc" data-i18n="planos.enterprise_desc">Seu site ou sistema, feito para você</div>
-        <ul class="plan-features">
-          <li data-i18n="planos.enterprise_f1">Descreva sua ideia e receba um orçamento</li>
-          <li data-i18n="planos.enterprise_f2">Prazo e valor combinados antes de começar</li>
-          <li data-i18n="planos.enterprise_f3">Pagamento por Pix ou Mercado Pago</li>
-          <li data-i18n="planos.enterprise_f4">Acompanhamento direto com a equipe</li>
-        </ul>
-        <a href="#embarcar" class="plan-btn" data-i18n="planos.enterprise_btn">Pedir orçamento</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="embarcar" class="lead-form-section">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="embarcar.eyebrow">Embarcar</div>
-      <h2 data-i18n="embarcar.title">Conte sua ideia. A gente coloca nos trilhos.</h2>
-      <p data-i18n="embarcar.subtitle">Preencha os dados do seu projeto e nossa equipe entra em contato com uma proposta.</p>
-    </div>
-
-    <form id="leadForm" class="lead-form" action="https://formspree.io/f/xgogvrwv" method="POST">
-      <input type="hidden" id="lf-plano" name="plano_interesse" value="Não informado">
-      <div class="lead-grid">
-        <div class="lead-field">
-          <label for="lf-nome" data-i18n="embarcar.label_nome">Nome completo <span class="req">*</span></label>
-          <input type="text" id="lf-nome" name="nome" data-i18n-placeholder="embarcar.ph_nome" placeholder="Seu nome" required autocomplete="name">
-        </div>
-        <div class="lead-field">
-          <label for="lf-email" data-i18n="embarcar.label_email">E-mail <span class="req">*</span></label>
-          <input type="email" id="lf-email" name="email" placeholder="voce@email.com" data-i18n-placeholder="embarcar.ph_email" required autocomplete="email">
-        </div>
-        <div class="lead-field">
-          <label for="lf-telefone" data-i18n="embarcar.label_telefone">Telefone / WhatsApp <span class="req">*</span></label>
-          <input type="tel" id="lf-telefone" name="telefone" placeholder="(00) 00000-0000" required autocomplete="tel">
-        </div>
-        <div class="lead-field">
-          <label for="lf-empresa" data-i18n="embarcar.label_empresa">Empresa</label>
-          <input type="text" id="lf-empresa" name="empresa" data-i18n-placeholder="embarcar.ph_opcional" placeholder="Opcional" autocomplete="organization">
-        </div>
-        <div class="lead-field">
-          <label for="lf-tipo" data-i18n="embarcar.label_tipo">Tipo de projeto</label>
-          <select id="lf-tipo" name="tipo_projeto">
-            <option value="Site" data-i18n="embarcar.tipo_site">Site</option>
-            <option value="Aplicativo" data-i18n="embarcar.tipo_app">Aplicativo</option>
-            <option value="Sistema" data-i18n="embarcar.tipo_sistema">Sistema</option>
-            <option value="IA" data-i18n="embarcar.tipo_ia">IA</option>
-          </select>
-        </div>
-        <div class="lead-field">
-          <label for="lf-orcamento" data-i18n="embarcar.label_orcamento">Orçamento estimado</label>
-          <select id="lf-orcamento" name="orcamento">
-            <option value="Até R$ 5.000" data-i18n="embarcar.orc_1">Até R$ 5.000</option>
-            <option value="R$ 5.000 – R$ 15.000" data-i18n="embarcar.orc_2">R$ 5.000 – R$ 15.000</option>
-            <option value="R$ 15.000 – R$ 50.000" data-i18n="embarcar.orc_3">R$ 15.000 – R$ 50.000</option>
-            <option value="Acima de R$ 50.000" data-i18n="embarcar.orc_4">Acima de R$ 50.000</option>
-            <option value="Ainda não sei" data-i18n="embarcar.orc_5">Ainda não sei</option>
-          </select>
-        </div>
-        <div class="lead-field full">
-          <label for="lf-prazo" data-i18n="embarcar.label_prazo">Prazo desejado</label>
-          <select id="lf-prazo" name="prazo">
-            <option value="Urgente (até 2 semanas)" data-i18n="embarcar.prazo_1">Urgente (até 2 semanas)</option>
-            <option value="1 mês" data-i18n="embarcar.prazo_2">1 mês</option>
-            <option value="2–3 meses" data-i18n="embarcar.prazo_3">2–3 meses</option>
-            <option value="Sem prazo definido" data-i18n="embarcar.prazo_4">Sem prazo definido</option>
-          </select>
-        </div>
-        <div class="lead-field full">
-          <label for="lf-descricao" data-i18n="embarcar.label_descricao">Descrição do projeto <span class="req">*</span></label>
-          <textarea id="lf-descricao" name="descricao" data-i18n-placeholder="embarcar.ph_descricao" placeholder="Conte um pouco sobre o que você quer construir..." required></textarea>
-        </div>
-      </div>
-
-      <div class="portfolio-section">
-        <div class="portfolio-eyebrow" data-i18n="embarcar.portfolio_eyebrow">Portfólio</div>
-        <h4 data-i18n="embarcar.portfolio_title">📸 Podemos mostrar este projeto depois?</h4>
-        <p class="portfolio-lead" data-i18n="embarcar.portfolio_lead">A Trem Forge exibe alguns projetos concluídos como exemplo de qualidade. Isso é opcional e não afeta seu orçamento.</p>
-
-        <div class="portfolio-checklist">
-          <span data-i18n="embarcar.check_1">Nome do projeto</span>
-          <span data-i18n="embarcar.check_2">Descrição resumida</span>
-          <span data-i18n="embarcar.check_3">Capturas de tela (screenshots)</span>
-          <span data-i18n="embarcar.check_4">Recursos e tecnologias utilizadas</span>
-          <span data-i18n="embarcar.check_5">Link do projeto (quando autorizado)</span>
-          <span data-i18n="embarcar.check_6">Nome da empresa ou cliente (opcional)</span>
-        </div>
-
-        <div class="portfolio-consent">
-          <input type="checkbox" id="pf-permission" name="portfolio_permission" value="true">
-          <label for="pf-permission" data-i18n="embarcar.consent">Autorizo a Trem Forge a utilizar este projeto como exemplo em seu portfólio, site, redes sociais e materiais institucionais. Entendo que essa autorização pode ser revogada a qualquer momento por solicitação por escrito.</label>
-        </div>
-
-        <div class="portfolio-visibility" id="pf-visibility">
-          <label class="portfolio-opt">
-            <input type="radio" name="portfolio_visibility" value="public">
-            <span><span class="portfolio-opt-title" data-i18n="embarcar.vis_public_title">Público completo</span><span class="portfolio-opt-desc" data-i18n="embarcar.vis_public_desc"> — Pode mostrar nome, imagens e link.</span></span>
-          </label>
-          <label class="portfolio-opt">
-            <input type="radio" name="portfolio_visibility" value="anonymous">
-            <span><span class="portfolio-opt-title" data-i18n="embarcar.vis_anon_title">Anônimo</span><span class="portfolio-opt-desc" data-i18n="embarcar.vis_anon_desc"> — Pode mostrar apenas o projeto, sem identificar o cliente.</span></span>
-          </label>
-          <label class="portfolio-opt">
-            <input type="radio" name="portfolio_visibility" value="after_delivery">
-            <span><span class="portfolio-opt-title" data-i18n="embarcar.vis_after_title">Somente após a entrega</span><span class="portfolio-opt-desc" data-i18n="embarcar.vis_after_desc"> — Publicar apenas quando o projeto estiver finalizado.</span></span>
-          </label>
-        </div>
-
-        <div class="portfolio-extra" id="pf-extra">
-          <label for="pf-display-name" data-i18n="embarcar.extra_name_label">Nome que deseja exibir (opcional)</label>
-          <input type="text" id="pf-display-name" name="display_name" data-i18n-placeholder="embarcar.extra_name_ph" placeholder="Ex: nome da empresa, ou deixe em branco">
-
-          <label for="pf-message" data-i18n="embarcar.extra_message_label">Mensagem ou descrição que gostaria que acompanhasse o projeto (opcional)</label>
-          <textarea id="pf-message" name="portfolio_message"></textarea>
-
-          <label class="portfolio-opt portfolio-toggle-row">
-            <input type="checkbox" name="show_company_name" value="true">
-            <span class="portfolio-opt-title" data-i18n="embarcar.extra_show_company">Pode citar o nome da minha empresa/cliente</span>
-          </label>
-          <label class="portfolio-opt portfolio-toggle-row">
-            <input type="checkbox" name="show_project_link" value="true">
-            <span class="portfolio-opt-title" data-i18n="embarcar.extra_show_link">Pode incluir o link do projeto</span>
-          </label>
-        </div>
-
-        <input type="hidden" name="authorization_date" id="pf-authorization-date">
-        <input type="hidden" name="revoked" value="false">
-      </div>
-
-      <div class="lead-submit-row">
-        <button type="submit" class="lead-submit-btn" id="leadSubmitBtn" data-i18n="embarcar.submit_btn">Enviar Projeto</button>
-      </div>
-
-      <div id="leadStatus" class="lead-status" role="status" aria-live="polite"></div>
-    </form>
-  </section>
+  </details>
 
   <div class="final-cta">
     <h2 data-i18n="cta_final.title">Pronto pra colocar sua ideia nos trilhos?</h2>
@@ -2212,7 +2216,7 @@
         el.querySelector('.ssi-section').textContent = item.section || '';
         el.addEventListener('click', function () {
           close();
-          var targetEl = document.querySelector(item.anchor);
+          var targetEl = document.querySelector(item.anchor); if (window.tfOpenSaibaMais) window.tfOpenSaibaMais(targetEl);
           if (targetEl) {
             setTimeout(function () { targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
           }
@@ -2251,6 +2255,40 @@
   })();
 </script>
 
+<script>
+(function () {
+  var box = document.getElementById('saiba-mais');
+  if (!box) return;
+  function openFor(el) { if (el && el.closest && el.closest('#saiba-mais')) box.open = true; }
+  window.tfOpenSaibaMais = openFor;
+  function fromHash() {
+    var h = location.hash;
+    if (!h || h.length < 2) return;
+    var el = null;
+    try { el = document.querySelector(h); } catch (e) {}
+    if (el && el.closest('#saiba-mais')) {
+      box.open = true;
+      setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href');
+    if (id.length < 2) return;
+    var el = null;
+    try { el = document.querySelector(id); } catch (err) {}
+    if (el && (el === box || el.closest('#saiba-mais'))) {
+      box.open = true;
+      e.preventDefault();
+      history.replaceState(null, '', id);
+      setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 <script src="/js/register-sw.js" defer></script>
 <script src="/js/i18n.js" defer></script>
 </body>

@@ -24,7 +24,8 @@
     "menu_aria": "Menü öffnen",
     "painel": "Dashboard",
     "busca_secao": "Bereich",
-    "busca_sem_resultado": "Keine Ergebnisse für"
+    "busca_sem_resultado": "Keine Ergebnisse für",
+    "saiba_mais": "Mehr erfahren"
   },
   "hero": {
     "badge": "✨ Erstellt mit Künstlicher Intelligenz",
@@ -1061,5 +1062,8 @@
       "toast_title": "Willkommen zurück",
       "toast_msg_template": "Aktuelle Serie: {streak} Tag(e)."
     }
+  },
+  "saiba_mais": {
+    "summary": "Mehr erfahren: Ablauf, Funktionen, Roadmap und Unternehmensmodus"
   }
 }

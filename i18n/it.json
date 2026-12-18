@@ -24,7 +24,8 @@
     "menu_aria": "Apri menu",
     "painel": "Pannello",
     "busca_secao": "Sezione",
-    "busca_sem_resultado": "Nessun risultato per"
+    "busca_sem_resultado": "Nessun risultato per",
+    "saiba_mais": "Scopri di più"
   },
   "hero": {
     "badge": "✨ Realizzato con Intelligenza Artificiale",
@@ -1061,5 +1062,8 @@
       "toast_title": "Bentornato",
       "toast_msg_template": "Serie attuale: {streak} giorno/i."
     }
+  },
+  "saiba_mais": {
+    "summary": "Scopri di più: come funziona, funzionalità, roadmap e modalità azienda"
   }
 }

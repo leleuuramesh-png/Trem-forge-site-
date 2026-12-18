@@ -24,7 +24,8 @@
     "menu_aria": "メニューを開く",
     "painel": "ダッシュボード",
     "busca_secao": "セクション",
-    "busca_sem_resultado": "該当する結果がありません："
+    "busca_sem_resultado": "該当する結果がありません：",
+    "saiba_mais": "詳しく見る"
   },
   "hero": {
     "badge": "✨ 人工知能で構築",
@@ -1061,5 +1062,8 @@
       "toast_title": "おかえりなさい",
       "toast_msg_template": "現在の連続日数：{streak}日。"
     }
+  },
+  "saiba_mais": {
+    "summary": "詳しく見る：仕組み・機能・ロードマップ・法人モード"
   }
 }
