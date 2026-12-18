@@ -25,7 +25,8 @@
     "painel": "Panel",
     "busca_secao": "Sección",
     "busca_sem_resultado": "Sin resultados para",
-    "saiba_mais": "Saber más"
+    "saiba_mais": "Saber más",
+    "busca_pagina": "Página"
   },
   "hero": {
     "badge": "✨ Creado con Inteligencia Artificial",
@@ -1064,6 +1065,43 @@
     }
   },
   "saiba_mais": {
-    "summary": "Saber más: cómo funciona, funciones, hoja de ruta y modo empresa"
+    "summary": "Saber más: cómo funciona, qué hacemos hoy y modo empresa"
+  },
+  "hoje": {
+    "eyebrow": "Hoy",
+    "title": "Lo que la plataforma hace hoy",
+    "subtitle": "Solo lo que ya funciona. Sin promesas.",
+    "site_ia_t": "Sitio de una página con IA",
+    "site_ia_d": "Cuéntanos sobre tu negocio y la IA crea un sitio adaptable, en portugués, listo para el móvil.",
+    "ajustes_t": "Ajustes conversando",
+    "ajustes_d": "Pide cambios en lenguaje natural, como cambiar un color, un texto o una sección.",
+    "no_ar_t": "Publicado y descargable",
+    "no_ar_d": "Cada sitio tiene su dirección en Trem Forge y puedes descargar el HTML.",
+    "creditos_t": "Créditos simples",
+    "creditos_d": "Crear un sitio cuesta 20 créditos y cada ajuste, 10. Paga en línea con Pix o Mercado Pago.",
+    "exemplos_t": "Ejemplos de proyectos",
+    "exemplos_d": "Mira proyectos propios y conceptos ilustrativos de lo que puedes pedir.",
+    "conta_t": "Cuenta y panel",
+    "conta_d": "Acceso con correo y contraseña, verificación en dos pasos y un panel para seguir tus proyectos.",
+    "sob_medida_t": "Proyectos a medida",
+    "sob_medida_d": "Para algo más grande que un sitio, pide un presupuesto. Alcance, plazo y precio se acuerdan antes de empezar.",
+    "app_t": "App instalable",
+    "app_d": "El sitio se puede instalar en el móvil como aplicación."
+  },
+  "busca": {
+    "criar_site": "Crear mi sitio con IA",
+    "chat": "Probar el chat de IA",
+    "planos": "Planes y precios",
+    "creditos": "Comprar créditos",
+    "exemplos": "Ejemplos de proyectos",
+    "orcamento": "Pedir presupuesto",
+    "etapas": "Cómo trabajamos (6 etapas)",
+    "empresa": "Modo Empresa (propuesta a medida)",
+    "hoje": "Lo que la plataforma hace hoy",
+    "entrar": "Entrar o crear cuenta",
+    "painel": "Mi panel",
+    "contato": "Contacto y WhatsApp",
+    "privacidade": "Política de privacidad",
+    "termos": "Términos de uso"
   }
 }

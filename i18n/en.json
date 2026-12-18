@@ -25,7 +25,8 @@
     "painel": "Dashboard",
     "busca_secao": "Section",
     "busca_sem_resultado": "No results for",
-    "saiba_mais": "Learn more"
+    "saiba_mais": "Learn more",
+    "busca_pagina": "Page"
   },
   "hero": {
     "badge": "✨ Built with Artificial Intelligence",
@@ -1064,6 +1065,43 @@
     }
   },
   "saiba_mais": {
-    "summary": "Learn more: how it works, features, roadmap and business mode"
+    "summary": "Learn more: how it works, what we do today and business mode"
+  },
+  "hoje": {
+    "eyebrow": "Today",
+    "title": "What the platform does today",
+    "subtitle": "Only what already works. No promises.",
+    "site_ia_t": "One-page website with AI",
+    "site_ia_d": "Tell us about your business and the AI builds a responsive website in Portuguese, ready for mobile.",
+    "ajustes_t": "Adjust by chatting",
+    "ajustes_d": "Ask for changes in plain language, like swapping a color, a text or a section.",
+    "no_ar_t": "Live and downloadable",
+    "no_ar_d": "Every site gets its own Trem Forge address and you can download the HTML.",
+    "creditos_t": "Simple credits",
+    "creditos_d": "Creating a site costs 20 credits and each adjustment 10. Pay online with Pix or Mercado Pago.",
+    "exemplos_t": "Project examples",
+    "exemplos_d": "See in-house projects and illustrative concepts of what you can ask for.",
+    "conta_t": "Account and dashboard",
+    "conta_d": "Email and password login, two-step verification and a dashboard to track your projects.",
+    "sob_medida_t": "Custom projects",
+    "sob_medida_d": "For something bigger than a website, request a quote. Scope, deadline and price are agreed before we start.",
+    "app_t": "Installable app",
+    "app_d": "The site can be installed on your phone as an app."
+  },
+  "busca": {
+    "criar_site": "Create my site with AI",
+    "chat": "Try the AI chat",
+    "planos": "Plans and pricing",
+    "creditos": "Buy credits",
+    "exemplos": "Project examples",
+    "orcamento": "Request a quote",
+    "etapas": "How we work (6 steps)",
+    "empresa": "Business mode (custom proposal)",
+    "hoje": "What the platform does today",
+    "entrar": "Log in or sign up",
+    "painel": "My dashboard",
+    "contato": "Contact and WhatsApp",
+    "privacidade": "Privacy policy",
+    "termos": "Terms of use"
   }
 }
