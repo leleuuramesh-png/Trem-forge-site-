@@ -25,7 +25,8 @@
     "painel": "Pannello",
     "busca_secao": "Sezione",
     "busca_sem_resultado": "Nessun risultato per",
-    "saiba_mais": "Scopri di più"
+    "saiba_mais": "Scopri di più",
+    "busca_pagina": "Pagina"
   },
   "hero": {
     "badge": "✨ Realizzato con Intelligenza Artificiale",
@@ -1064,6 +1065,43 @@
     }
   },
   "saiba_mais": {
-    "summary": "Scopri di più: come funziona, funzionalità, roadmap e modalità azienda"
+    "summary": "Scopri di più: come funziona, cosa facciamo oggi e modalità azienda"
+  },
+  "hoje": {
+    "eyebrow": "Oggi",
+    "title": "Cosa fa oggi la piattaforma",
+    "subtitle": "Solo ciò che funziona già. Nessuna promessa.",
+    "site_ia_t": "Sito di una pagina con l'IA",
+    "site_ia_d": "Raccontaci la tua attività e l'IA crea un sito responsive, in portoghese, pronto per il cellulare.",
+    "ajustes_t": "Modifiche in chat",
+    "ajustes_d": "Chiedi modifiche in linguaggio naturale, come cambiare un colore, un testo o una sezione.",
+    "no_ar_t": "Online e scaricabile",
+    "no_ar_d": "Ogni sito ha il suo indirizzo Trem Forge e puoi scaricare l'HTML.",
+    "creditos_t": "Crediti semplici",
+    "creditos_d": "Creare un sito costa 20 crediti e ogni modifica 10. Paga online con Pix o Mercado Pago.",
+    "exemplos_t": "Esempi di progetti",
+    "exemplos_d": "Guarda i progetti interni e concept illustrativi di ciò che puoi richiedere.",
+    "conta_t": "Account e pannello",
+    "conta_d": "Accesso con e-mail e password, verifica in due passaggi e un pannello per seguire i tuoi progetti.",
+    "sob_medida_t": "Progetti su misura",
+    "sob_medida_d": "Per qualcosa di più grande di un sito, richiedi un preventivo. Ambito, tempi e prezzo si concordano prima di iniziare.",
+    "app_t": "App installabile",
+    "app_d": "Il sito può essere installato sul telefono come app."
+  },
+  "busca": {
+    "criar_site": "Crea il mio sito con l'IA",
+    "chat": "Prova la chat IA",
+    "planos": "Piani e prezzi",
+    "creditos": "Acquista crediti",
+    "exemplos": "Esempi di progetti",
+    "orcamento": "Richiedi un preventivo",
+    "etapas": "Come lavoriamo (6 fasi)",
+    "empresa": "Modalità Azienda (proposta su misura)",
+    "hoje": "Cosa fa oggi la piattaforma",
+    "entrar": "Accedi o registrati",
+    "painel": "La mia dashboard",
+    "contato": "Contatti e WhatsApp",
+    "privacidade": "Informativa sulla privacy",
+    "termos": "Termini di utilizzo"
   }
 }

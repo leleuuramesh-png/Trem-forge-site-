@@ -25,7 +25,8 @@
     "painel": "Tableau de bord",
     "busca_secao": "Section",
     "busca_sem_resultado": "Aucun résultat pour",
-    "saiba_mais": "En savoir plus"
+    "saiba_mais": "En savoir plus",
+    "busca_pagina": "Page"
   },
   "hero": {
     "badge": "✨ Conçu avec l'Intelligence Artificielle",
@@ -1064,6 +1065,43 @@
     }
   },
   "saiba_mais": {
-    "summary": "En savoir plus : fonctionnement, fonctionnalités, feuille de route et mode entreprise"
+    "summary": "En savoir plus : fonctionnement, ce que nous faisons aujourd'hui et mode entreprise"
+  },
+  "hoje": {
+    "eyebrow": "Aujourd'hui",
+    "title": "Ce que la plateforme fait aujourd'hui",
+    "subtitle": "Uniquement ce qui fonctionne déjà. Aucune promesse.",
+    "site_ia_t": "Site d'une page avec l'IA",
+    "site_ia_d": "Parlez-nous de votre activité et l'IA crée un site adaptatif, en portugais, prêt pour le mobile.",
+    "ajustes_t": "Ajustements par conversation",
+    "ajustes_d": "Demandez des modifications en langage naturel, comme changer une couleur, un texte ou une section.",
+    "no_ar_t": "En ligne et téléchargeable",
+    "no_ar_d": "Chaque site a sa propre adresse Trem Forge et vous pouvez télécharger le HTML.",
+    "creditos_t": "Crédits simples",
+    "creditos_d": "Créer un site coûte 20 crédits et chaque ajustement 10. Payez en ligne par Pix ou Mercado Pago.",
+    "exemplos_t": "Exemples de projets",
+    "exemplos_d": "Découvrez nos projets maison et des concepts illustratifs de ce que vous pouvez demander.",
+    "conta_t": "Compte et tableau de bord",
+    "conta_d": "Connexion par e-mail et mot de passe, vérification en deux étapes et un tableau de bord pour suivre vos projets.",
+    "sob_medida_t": "Projets sur mesure",
+    "sob_medida_d": "Pour quelque chose de plus grand qu'un site, demandez un devis. Périmètre, délai et prix sont convenus avant de commencer.",
+    "app_t": "Application installable",
+    "app_d": "Le site peut être installé sur votre téléphone comme une application."
+  },
+  "busca": {
+    "criar_site": "Créer mon site avec l'IA",
+    "chat": "Essayer le chat IA",
+    "planos": "Offres et tarifs",
+    "creditos": "Acheter des crédits",
+    "exemplos": "Exemples de projets",
+    "orcamento": "Demander un devis",
+    "etapas": "Notre méthode (6 étapes)",
+    "empresa": "Mode Entreprise (proposition sur mesure)",
+    "hoje": "Ce que la plateforme fait aujourd'hui",
+    "entrar": "Se connecter ou créer un compte",
+    "painel": "Mon tableau de bord",
+    "contato": "Contact et WhatsApp",
+    "privacidade": "Politique de confidentialité",
+    "termos": "Conditions d'utilisation"
   }
 }

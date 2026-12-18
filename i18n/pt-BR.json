@@ -25,7 +25,8 @@
     "painel": "Painel",
     "busca_secao": "Seção",
     "busca_sem_resultado": "Nenhum resultado para",
-    "saiba_mais": "Saiba mais"
+    "saiba_mais": "Saiba mais",
+    "busca_pagina": "Página"
   },
   "hero": {
     "badge": "✨ Desenvolvimento acelerado por IA",
@@ -1066,6 +1067,43 @@
     }
   },
   "saiba_mais": {
-    "summary": "Saiba mais: como funciona, recursos, roadmap e modo empresa"
+    "summary": "Saiba mais: como funciona, o que fazemos hoje e modo empresa"
+  },
+  "hoje": {
+    "eyebrow": "Hoje",
+    "title": "O que a plataforma faz hoje",
+    "subtitle": "Só o que já funciona. Nada de promessa.",
+    "site_ia_t": "Site de uma página com IA",
+    "site_ia_d": "Conte sobre o seu negócio e a IA monta um site responsivo, em português, pronto para o celular.",
+    "ajustes_t": "Ajustes por conversa",
+    "ajustes_d": "Peça mudanças em linguagem natural, como trocar a cor, um texto ou uma seção.",
+    "no_ar_t": "No ar e para baixar",
+    "no_ar_d": "Cada site ganha um endereço no Trem Forge e você pode baixar o HTML.",
+    "creditos_t": "Créditos simples",
+    "creditos_d": "Criar um site custa 20 créditos e cada ajuste, 10. Pague online por Pix ou Mercado Pago.",
+    "exemplos_t": "Exemplos de projetos",
+    "exemplos_d": "Veja projetos da casa e conceitos ilustrativos do que você pode pedir.",
+    "conta_t": "Conta e painel",
+    "conta_d": "Login com e-mail e senha, verificação em duas etapas e um painel para acompanhar seus projetos.",
+    "sob_medida_t": "Projetos sob medida",
+    "sob_medida_d": "Para algo maior que um site, peça um orçamento. Escopo, prazo e preço são combinados antes de começar.",
+    "app_t": "App instalável",
+    "app_d": "O site pode ser instalado no celular como aplicativo."
+  },
+  "busca": {
+    "criar_site": "Criar meu site com IA",
+    "chat": "Testar o chat de IA",
+    "planos": "Planos e preços",
+    "creditos": "Comprar créditos",
+    "exemplos": "Exemplos de projetos",
+    "orcamento": "Pedir orçamento",
+    "etapas": "Como trabalhamos (6 etapas)",
+    "empresa": "Modo Empresa (proposta sob medida)",
+    "hoje": "O que a plataforma faz hoje",
+    "entrar": "Entrar ou criar conta",
+    "painel": "Meu painel",
+    "contato": "Contato e WhatsApp",
+    "privacidade": "Política de privacidade",
+    "termos": "Termos de uso"
   }
 }

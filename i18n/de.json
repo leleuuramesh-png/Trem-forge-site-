@@ -25,7 +25,8 @@
     "painel": "Dashboard",
     "busca_secao": "Bereich",
     "busca_sem_resultado": "Keine Ergebnisse für",
-    "saiba_mais": "Mehr erfahren"
+    "saiba_mais": "Mehr erfahren",
+    "busca_pagina": "Seite"
   },
   "hero": {
     "badge": "✨ Erstellt mit Künstlicher Intelligenz",
@@ -1064,6 +1065,43 @@
     }
   },
   "saiba_mais": {
-    "summary": "Mehr erfahren: Ablauf, Funktionen, Roadmap und Unternehmensmodus"
+    "summary": "Mehr erfahren: Ablauf, was wir heute leisten und Unternehmensmodus"
+  },
+  "hoje": {
+    "eyebrow": "Heute",
+    "title": "Was die Plattform heute kann",
+    "subtitle": "Nur das, was schon funktioniert. Keine Versprechen.",
+    "site_ia_t": "Einseitige Website mit KI",
+    "site_ia_d": "Erzählen Sie von Ihrem Unternehmen, und die KI erstellt eine responsive Website auf Portugiesisch, bereit für Mobilgeräte.",
+    "ajustes_t": "Anpassungen per Chat",
+    "ajustes_d": "Bitten Sie in normaler Sprache um Änderungen, etwa eine andere Farbe, einen Text oder einen Abschnitt.",
+    "no_ar_t": "Online und zum Download",
+    "no_ar_d": "Jede Website erhält eine eigene Trem-Forge-Adresse, und Sie können das HTML herunterladen.",
+    "creditos_t": "Einfache Credits",
+    "creditos_d": "Eine Website zu erstellen kostet 20 Credits, jede Anpassung 10. Bezahlen Sie online per Pix oder Mercado Pago.",
+    "exemplos_t": "Projektbeispiele",
+    "exemplos_d": "Sehen Sie eigene Projekte und illustrative Konzepte dessen, was Sie anfragen können.",
+    "conta_t": "Konto und Dashboard",
+    "conta_d": "Anmeldung mit E-Mail und Passwort, Zwei-Faktor-Bestätigung und ein Dashboard für Ihre Projekte.",
+    "sob_medida_t": "Individuelle Projekte",
+    "sob_medida_d": "Für mehr als eine Website fordern Sie ein Angebot an. Umfang, Frist und Preis werden vor dem Start vereinbart.",
+    "app_t": "Installierbare App",
+    "app_d": "Die Website lässt sich als App auf dem Smartphone installieren."
+  },
+  "busca": {
+    "criar_site": "Meine Website mit KI erstellen",
+    "chat": "KI-Chat testen",
+    "planos": "Tarife und Preise",
+    "creditos": "Credits kaufen",
+    "exemplos": "Projektbeispiele",
+    "orcamento": "Angebot anfragen",
+    "etapas": "So arbeiten wir (6 Schritte)",
+    "empresa": "Unternehmensmodus (individuelles Angebot)",
+    "hoje": "Was die Plattform heute kann",
+    "entrar": "Anmelden oder registrieren",
+    "painel": "Mein Dashboard",
+    "contato": "Kontakt und WhatsApp",
+    "privacidade": "Datenschutzerklärung",
+    "termos": "Nutzungsbedingungen"
   }
 }

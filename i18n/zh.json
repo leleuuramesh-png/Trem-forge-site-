@@ -25,7 +25,8 @@
     "painel": "控制台",
     "busca_secao": "板块",
     "busca_sem_resultado": "没有找到相关结果：",
-    "saiba_mais": "了解更多"
+    "saiba_mais": "了解更多",
+    "busca_pagina": "页面"
   },
   "hero": {
     "badge": "✨ 由人工智能构建",
@@ -1064,6 +1065,43 @@
     }
   },
   "saiba_mais": {
-    "summary": "了解更多：工作方式、功能、路线图与企业模式"
+    "summary": "了解更多：工作方式、当前功能与企业模式"
+  },
+  "hoje": {
+    "eyebrow": "现状",
+    "title": "平台当前功能",
+    "subtitle": "只列出已经可用的功能，不做空头承诺。",
+    "site_ia_t": "用 AI 生成单页网站",
+    "site_ia_d": "介绍您的业务，AI 为您生成适配手机的葡萄牙语响应式网站。",
+    "ajustes_t": "对话式修改",
+    "ajustes_d": "用日常语言提出修改，例如更换颜色、文字或板块。",
+    "no_ar_t": "上线并可下载",
+    "no_ar_d": "每个网站都有 Trem Forge 上的专属地址，您也可以下载 HTML。",
+    "creditos_t": "简单的积分",
+    "creditos_d": "创建网站需要 20 积分，每次修改 10 积分。可通过 Pix 或 Mercado Pago 在线支付。",
+    "exemplos_t": "项目示例",
+    "exemplos_d": "查看自有项目以及您可以委托内容的示意概念。",
+    "conta_t": "账户与面板",
+    "conta_d": "使用邮箱和密码登录，支持两步验证，并有用于跟踪项目的面板。",
+    "sob_medida_t": "定制项目",
+    "sob_medida_d": "比网站更大的需求，请申请报价。范围、工期和价格在开始前商定。",
+    "app_t": "可安装应用",
+    "app_d": "网站可作为应用安装到手机。"
+  },
+  "busca": {
+    "criar_site": "用 AI 创建我的网站",
+    "chat": "试用 AI 聊天",
+    "planos": "套餐与价格",
+    "creditos": "购买积分",
+    "exemplos": "项目示例",
+    "orcamento": "申请报价",
+    "etapas": "工作流程（6 步）",
+    "empresa": "企业模式（定制方案）",
+    "hoje": "平台当前功能",
+    "entrar": "登录或注册",
+    "painel": "我的面板",
+    "contato": "联系与 WhatsApp",
+    "privacidade": "隐私政策",
+    "termos": "使用条款"
   }
 }
